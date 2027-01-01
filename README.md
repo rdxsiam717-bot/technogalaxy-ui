@@ -1,6 +1,6 @@
 # TechnoGalaxy UI (technogalaxy-ui)
 
-Higher resolution images v0.3.4. Dated 2 January 2027. Every image replaced with a higher resolution version re-extracted from the approved concept at the largest clean crop boundaries, then upscaled with Lanczos plus unsharp mask plus slight contrast and colour lift. Hero now 1500x1788. Picks plus Less noise now above 1100px wide. Width plus height attributes match the files exactly with hero eager plus the rest lazy, so layout shift stays prevented mobile to TV in dark plus light. Parent pushes after this checkpoint. Approved refined merged Editorial Command Centre x Kinetic Magazine design kept exact. Exact artwork crops extracted from the approved concept file. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
+Premium editorial rebuild v0.4.0. Dated 2 January 2027. Owner verdict on v0.3.4 was blunt: the UI looked ugly. This rebuild replaces the beige nested-box visual layer with a clean editorial publication system while keeping the approved refined merged design identity: mint, emerald plus graphite, serif headline, Live Briefing rail, numbered Editor's Picks, topic index, Student Advantage, Free Tools Finder plus evidence badges. Exact artwork files stay and now display correctly. Parent pushes after this checkpoint. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
 
 ## Purpose
 
@@ -8,15 +8,17 @@ Premium technology publication front end for TechnoGalaxy. Evidence-led journali
 
 ## Locked design
 
-- Rounded premium panel. Mint, emerald plus graphite identity.
-- Dark theme: near-black green-graphite panels with emerald accents plus warm amber micro-accents in chip artwork.
-- Light theme: warm ivory panels with deep emerald accents.
+- Full width editorial layout, max 1440px. No outer shell. Hairline rules plus whitespace instead of nested boxes.
+- Light theme: clean white plus soft graphite surfaces. Emerald reserved for primary actions plus key markers. Amber only for genuine warnings.
+- Dark theme: true graphite near black with clear surface steps plus toned emerald accent. No green swamp.
+- Slim header at 94px total on desktop. Topic line uses quiet text links with dividers.
+- Picks artwork displays landscape 16/9 capped near 180px. Hero artwork sits in a contained panel with a clean edge.
 - Identical modules in identical order in both themes. One DOM. Theme swaps design tokens only.
 - Serif display headlines. Sans body text. System font stacks only. Zero external requests.
 
 ## Structure
 
-- `index.html` — home: hero lead card, Live Briefing rail, Latest rail, In this story, Editor's Picks 01 to 03, Follow your curiosity, Less noise More perspective, Student Advantage top five, Free Tools Finder.
+- `index.html` — home: hero lead story, Live Briefing rail, Latest rail, Editor's Picks 01 to 03, Follow your curiosity, Less noise More perspective, Student Advantage top five, Free Tools Finder.
 - `news/index.html` — topic index plus evidence standard.
 - `student-offers/index.html` — all 34 offers in final live order with search plus filters.
 - `about/index.html` — mission, pillars, editorial standards, planned structure stated plainly.

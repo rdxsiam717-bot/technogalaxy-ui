@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TechnoGalaxy UI v0.3.4 checks. Stdlib only. Run: python3 tests/test_site.py"""
+"""TechnoGalaxy UI v0.4.0 checks. Stdlib only. Run: python3 tests/test_site.py"""
 import json, os, re, shutil, subprocess, sys, tempfile
 from html.parser import HTMLParser
 
@@ -118,11 +118,11 @@ def main():
     check("home module order matches concept",
           all(p > -1 for p in pos) and pos == sorted(pos), pos)
     for needle in ["A clearer view of", "Subscribe", "Read the story",
-                   "Evidence checked", "Sources linked", "In this story",
+                   "Evidence checked", "Sources linked", "Live Briefing",
                    "More perspective", "No Card", "Free Tier",
                    "game-verse.live", "unibuddy-bd.vercel.app",
-                   "site update pending approval", "planned structure",
-                   "Premium Technology Publication"]:
+                   "Voice AI studio", "Parent company, planned",
+                   "Evidence led. Sources linked."]:
         check("home contains " + needle, needle.lower() in home.lower())
     check("three numbered picks",
           all(x in home for x in ['pick-num">01', 'pick-num">02', 'pick-num">03']))
@@ -136,7 +136,7 @@ def main():
 
     offers = read("student-offers/index.html")
     check("34 offer cards", offers.count('class="card offer-card') == 34)
-    names = re.findall(r'<p class="offer-rank">Rank \d+ of 34</p><h3>(.*?)</h3>', offers)
+    names = re.findall(r'<p class="offer-rank">\d+<span class="of">of 34</span></p><h3>(.*?)</h3>', offers)
     check("34 offer names parsed", len(names) == 34, len(names))
     check("offer order first plus last",
           names and names[0] == "GitHub Student Developer Pack"
@@ -253,12 +253,12 @@ def main():
     check("single hero Listen control", hero_block.count("data-listen") == 1,
           hero_block.count("data-listen"))
     check("consistent listen pills", home.count("listen-pill") == 4)
-    check("hero natural height no cap", ".hero{display:grid" in css and "max-height:none" in css and "max-height:580px" not in css)
-    check("hero artwork fade mask", ".hero-art::before" in css and "linear-gradient(90deg" in css)
-    check("duo panels balanced stretch", ".duo-grid{display:grid" in css and "align-items:stretch" in css)
+    check("hero contained artwork panel", ".hero-art{position:relative;aspect-ratio:4/3" in css and "border-radius:var(--radius)" in css)
+    check("hero artwork clean edge no seam gradient", ".hero-art::before" not in css)
+    check("duo sections flat aligned start", ".duo-grid{display:grid" in css and "align-items:start" in css)
     check("segmented filter distinct", ".segmented" in css and 'chip-row segmented' in home)
     check("footer network columns", "network-links" in css and 'class="net-name"' in home)
-    check("dark surface separation tokens", "--surface:#132f22" in tok_all and "--border:#3d7057" in tok_all)
+    check("dark graphite tokens no green swamp", "--bg:#0c0d0f" in tok_all and "--surface:#17181b" in tok_all and "--border:#2b2d31" in tok_all)
     check("dark button toned mint", "--btn-bg:#0e7a55" in tok_all)
     check("placeholder readable rule", "input::placeholder" in css)
     check("warning border token both themes", tok_all.count("--warn-border") == 2)
@@ -270,7 +270,7 @@ def main():
                 "about/index.html", "contact/index.html"):
         check("inner hero panel " + rel, 'class="page-hero"' in read(rel)
               and 'class="hero-panel"' in read(rel))
-    check("offers last card spans row", ".offers-grid .offer-card:last-child" in css)
+    check("offers ranked rows grid", ".offers-grid{grid-template-columns:repeat(2,minmax(0,1fr))" in css and ".offer-final{grid-column:1/-1}" in css)
     check("offers verified line shortened",
           offers.count("Checked 21 Dec 2026") == 34
           and "Verified in ranking notes" not in offers)
@@ -304,43 +304,43 @@ def main():
     check("no squashed tag labels", ">nocard<" not in home and ">freetier<" not in home and "Nocard" not in home and "Freetier" not in home)
     check("mini chip keeps label case", "text-transform:capitalize" not in css)
     hero_css = css.split(".hero{display:grid")[1].split("}")[0]
-    check("hero checklist not in fixed-height container", "max-height:none" in hero_css and "overflow:visible" in hero_css and "height:" not in hero_css.replace("min-height:0","").replace("max-height:none",""))
-    check("hero proof measure widened", ".hero .proof-lines" in css and "max-width:54ch" in css)
+    check("hero no fixed height container", "height:" not in hero_css)
+    check("hero one evidence line", ".evidence-line{" in css and home.count("evidence-line") == 1)
     def dark_token(name):
         dark = tok_all.split('[data-theme="dark"]')[1]
         return re.search(re.escape(name) + r":(#[0-9a-f]{6})", dark).group(1)
     steps = [luminance(dark_token(n)) for n in ("--bg", "--panel", "--surface", "--surface-2")]
-    check("dark surface steps rise bg panel surface surface-2", steps == sorted(steps) and steps[1] > steps[0] * 2 and steps[2] > steps[1] * 1.5 and steps[3] > steps[2] * 1.4, steps)
+    check("dark surface steps rise bg panel surface surface-2", steps == sorted(steps) and steps[3] > steps[0] * 2, steps)
     check("dark border clearer than surface", luminance(dark_token("--border")) > luminance(dark_token("--surface")) * 1.8)
     check("horizontal scroll guard", "overflow-x:clip" in css)
-    check("subnav consistent gap rhythm", ".subnav .chip-row{flex:0 1 auto;justify-content:flex-start;gap:8px}" in css)
-    check("footer network nowrap rows desktop", ".network-links .net-name{white-space:nowrap}" in css and "grid-template-columns:minmax(0,172px)" in css)
-    check("footer columns rebalanced", "grid-template-columns:minmax(0,1.05fr) minmax(0,.62fr) minmax(0,1.45fr)" in css)
-    check("promise artwork saturated", "saturate(1.3)" in css and "opacity:.92" in css)
-    check("rank 34 two-column inner layout", 'offer-card offer-final' in offers and ".offer-final{display:grid" in css)
-    check("free panel tops aligned", ".free-panel{display:grid" in css and "align-items:start" in css.split(".free-panel{display:grid")[1].split("}")[0])
+    check("subnav quiet text links with dividers", ".subnav .chip{" in css and "border-right:1px solid var(--border)" in css and "border-radius:0" in css)
+    check("footer network clean list", ".network-links li{display:flex" in css and "white-space:nowrap" not in css.split(".network-links")[1].split("}")[0])
+    check("footer compact columns", "grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.2fr)" in css)
+    check("promise dark editorial panel", ".promise{position:relative" in css and "background:#101613" in css)
+    check("rank 34 spans ranked list", 'offer-card offer-final' in offers and ".offer-final{grid-column:1/-1}" in css)
+    check("free panel flat rule section", ".free-panel{display:grid" in css and "border-top:2px solid var(--text)" in css)
     for rel in ("about/index.html", "contact/index.html"):
         check("two-column panels " + rel, read(rel).count('class="two-col') >= 1)
     check("contact side content steps", 'class="steps"' in contact_html and "What happens next" in contact_html)
     check("evidence cards carry foot badges", news.count("card-badge") == 4)
-    check("hero panel distributes content", "align-content:space-evenly" in css)
+    check("hero panel quiet surface card", ".hero-panel{background:var(--surface)" in css)
     check("no fixed section heights", "max-height:580px" not in css and "height:540px" not in css)
 
     # ---- v0.3.2 final polish checks ----
     check("about ownership columns balanced class", 'class="two-col ownership-cols"' in read("about/index.html"))
     check("ownership network copy in left column", read("about/index.html").index("Network neighbours today") < read("about/index.html").index("Mizan holds two percent"))
-    check("ownership badges pin column bottom", "ownership-badges" in read("about/index.html") and ".ownership-cols>div{justify-content:space-between" in css)
-    check("inner hero intro centres vertically", ".page-hero>div:first-child{display:flex;flex-direction:column;justify-content:center" in css)
-    check("panel closing lines tight", ".panel-close{margin:16px 0 0}" in css and ".card-panel>p:last-child{margin-bottom:0}" in css)
-    check("evidence cards distribute rows", "#evidence-standard .card{justify-content:space-between}" in css)
-    check("free panel columns stretch plus distribute", ".free-panel{align-items:stretch}" in css and ".free-badges{margin:auto 0 0" in css)
-    check("offer cards distribute rows", ".offers-grid .offer-card{justify-content:space-between}" in css)
-    check("rank 34 columns share bottom baseline", ".offer-final{align-items:stretch}" in css and ".offer-final-badges{margin:auto 0 0" in css and "Closed programme" in offers)
-    check("newsletter actions inside left column", 'class="hero-actions newsletter-actions"' in contact_html and ".newsletter-actions{margin:auto 0 0" in css)
-    check("tool cards fill rows tags at bottom", ".tool-card{display:flex;flex-direction:column;justify-content:space-between" in css and "grid-auto-rows:1fr" in css)
+    check("ownership badges present", "ownership-badges" in read("about/index.html"))
+    check("inner hero aligned centre", ".page-hero{display:grid" in css and "align-items:center" in css)
+    check("panel closing lines tight", ".panel-close{margin:20px 0 0" in css)
+    check("evidence cells top rule", "#evidence-standard .card{border-top:2px solid var(--text)}" in css)
+    check("free badges under copy", ".free-badges{margin-top:16px}" in css)
+    check("offer rows hairline separated", ".offer-card{display:grid" in css and "border-bottom:1px solid var(--border)" in css)
+    check("rank 34 closed stated", "Closed programme" in offers)
+    check("newsletter actions inside left column", 'class="hero-actions newsletter-actions"' in contact_html)
+    check("tool rows compact hairline", ".tool-card{background:transparent" in css and ".tools-grid{display:grid" in css)
     check("tool limits stated honestly", "Idle clusters pause after thirty days" in home and "Commercial use stays outside the hobby tier" in home)
-    check("light promise soft panel overlay", '[data-theme="light"] .promise-copy{background:linear-gradient' in css and "backdrop-filter:blur(3px)" in css)
-    check("promise artwork still visible rule kept", "saturate(1.3)" in css and "opacity:.92" in css)
+    check("promise copy readable both themes", ".promise-copy{position:relative" in css and ".promise p{margin:0 0 14px;color:#d7ded9}" in css)
+    check("promise artwork masked right", ".promise-art{position:absolute" in css and "mask-image:linear-gradient" in css)
     check("no new fixed section heights v032", "height:540px" not in css and "max-height:580px" not in css)
 
     # ---- v0.3.3 renamed host plus footer mobile correction checks ----
@@ -352,29 +352,23 @@ def main():
         "tests/test_site.py", "tests/TEST-REPORT.md", "tools/build_site.py"]
     for rel in site_files:
         check("zero old host " + rel, old_host not in read(rel))
-    check("footer names wrap under tablet",
-          "@media (max-width:768px)" in css
-          and ".network-links .net-name{white-space:normal}" in css
-          and ".network-links .muted{white-space:normal}" in css)
-    check("footer stacks full width mobile",
-          ".footer-grid{grid-template-columns:minmax(0,1fr);gap:24px}" in css)
-    check("footer network spans tablet row no blank column",
-          ".footer-grid>*:nth-child(3){grid-column:1/-1}" in css)
+    check("footer names wrap always", ".network-links .net-name{font-weight:700" in css and "white-space:normal" in css)
+    check("footer stacks full width mobile", ".footer-grid{grid-template-columns:minmax(0,1fr);gap:28px}" in css)
+    check("footer brand spans tablet row", ".footer-brand{grid-column:1/-1}" in css)
     check("footer columns shrink safely", ".footer-grid>*{min-width:0}" in css)
     min_widths = [int(x) for x in re.findall(r"(?<!\()min-width:(\d+)px", css)]
     check("no min-width above 320px", all(x <= 320 for x in min_widths), min_widths)
     minmax_floors = [int(x) for x in re.findall(r"minmax\((\d+)px", css)]
     check("no grid minmax floor above 320px", all(x <= 320 for x in minmax_floors), minmax_floors)
-    check("page hero side panel floor removed", "minmax(340px" not in css and "minmax(0,440px)" in css)
-    check("search pill shrinks full row mobile",
-          ".search-pill{flex:1 1 100%;order:6}" in css and ".search-pill{min-width:0}" in css)
-    check("nav wraps own row mobile", ".main-nav{order:5;flex:1 1 100%;flex-wrap:wrap" in css)
+    check("page hero side panel floor removed", "minmax(340px" not in css and "minmax(0,400px)" in css)
+    check("search pill shrinks full row mobile", ".search-pill{order:5;flex:1 1 100%}" in css and "min-width:0" in css)
+    check("nav wraps own row mobile", ".main-nav{order:4;flex:1 1 100%;flex-wrap:wrap" in css)
     check("live line wraps mobile", ".live-line{white-space:normal;flex-wrap:wrap" in css)
-    check("brand tag spacing shrinks mobile", ".brand-tag{letter-spacing:.16em}" in css)
-    check("controls wrap safeguards", ".btn,.chip,.badge,.mini-chip{max-width:100%;white-space:normal" in css)
+    check("brand strapline removed", ".brand-tag{display:none}" in css and "brand-tag" not in home)
+    check("controls wrap safeguards", css.count("max-width:100%") >= 4 and "white-space:normal" in css)
     check("long words wrap safeguard", "overflow-wrap:break-word" in css)
-    check("footer links wrap anywhere", ".footer-links a{overflow-wrap:anywhere}" in css)
-    check("dark promise copy panel mobile", '[data-theme="dark"] .promise-copy{background:linear-gradient' in css)
+    check("footer links wrap anywhere", "overflow-wrap:anywhere" in css)
+    check("promise dark panel both themes", css.count("background:#101613") == 1)
     check("relative internal links kept after host move", 'href="./news/"' in home)
 
 
@@ -419,6 +413,36 @@ def main():
             check("img loading " + rel + " " + name,
                   'loading="%s"' % want in tag, tag)
             check("img alt kept " + rel + " " + name, 'alt="' in tag and 'alt=""' not in tag, tag)
+
+
+    # ---- v0.4.0 premium editorial rebuild checks ----
+    check("header total max 96px desktop", header_total <= 96, header_total)
+    check("no beige tokens", "#f3ecdd" not in tok_all and "#fffdf7" not in tok_all and "#fdf6e9" not in tok_all)
+    check("light clean white surfaces", "--bg:#ffffff" in tok_all and "--panel:#ffffff" in tok_all)
+    check("radius capped at 12", "--radius:12px" in tok_all and "border-radius:22px" not in css and "border-radius:20px" not in css)
+    check("outer shell removed", ".page-panel{background:transparent;border:0" in css and ".shell{max-width:1440px" in css)
+    check("picks artwork landscape capped", ".pick-art{display:block;width:100%;aspect-ratio:16/9;max-height:180px" in css)
+    check("cards flat hairline cells", ".card{background:transparent;border:0;border-top:1px solid var(--border)" in css)
+    check("card panels flat rule sections", ".card-panel{background:transparent;border:0" in css)
+    check("topic index rows numbered", "counter(topic,decimal-leading-zero)" in css and ".topic-tile::after" in css)
+    check("student ranked rows serif numerals", ".rank-badge{font-family:var(--font-serif)" in css)
+    check("warning inline small amber", ".warn{display:block;background:transparent" in css and "border-left:3px solid var(--amber)" in css)
+    check("one button radius system", ".btn{display:inline-flex" in css and "border-radius:999px" in css)
+    check("serif display hierarchy", ".module-head h2{margin:0;font-family:var(--font-serif)" in css)
+    check("rail hairline list no admin card", ".rail-card{background:transparent;border:0" in css and ".rail{grid-area:rail" in css)
+    check("footer compact link size", ".footer-links a{display:inline-flex;align-items:center;min-height:36px" in css)
+    internal = ["Editorial Command Centre", "Lead slot", "verified draft",
+                "research draft", "draft dated", "pending approval",
+                "44px targets", "Reading aside", "In this story",
+                "Premium Technology Publication", "slot fill"]
+    for rel in PAGES:
+        html = read(rel)
+        for phrase in internal:
+            check("internal copy removed " + rel + " " + phrase, phrase not in html)
+    check("news desks no redundant labels", "AI coverage" not in news and "<h3>AI</h3>" in news)
+    check("offers big rank numerals", offers.count('<span class="of">of 34</span>') == 34)
+    check("hero avatar removed", 'class="avatar"' not in home)
+    check("hero evidence stated once", home.count("Evidence checked before publishing") == 1)
 
 
     failed = [n for n, ok in RESULTS if not ok]

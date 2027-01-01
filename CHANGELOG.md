@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.4.0 — 2 January 2027
+
+Premium editorial rebuild after the owner verdict that the UI looked ugly. Approved design identity kept. Exact artwork files kept and displayed correctly. Parent pushes after.
+
+- Beige killed. Light theme is clean white plus soft graphite. Dark theme is true graphite near black with clear surface steps. Emerald appears sparingly on primary actions plus key markers. Amber marks genuine warnings only, inline and small.
+- Outer rounded shell removed. Full width layout to 1440px with generous gutters. Nested panels replaced by flat sections, hairline rules plus whitespace. Radius capped at 12px.
+- Slim header at 94px total on desktop. Serif wordmark with emerald accent and no strapline. Topic line is quiet text links with dividers instead of nine pills.
+- Editor's Picks artwork displays landscape 16/9 capped near 180px tall. Portrait slabs gone. Hero artwork sits in a contained 4/3 panel with a clean edge and no muddy seam.
+- Hero copy cleaned. Internal language removed everywhere: command centre, lead slot, verified draft, research draft, pending approval plus developer notes. One evidence line replaces pills plus checklist duplication. Listen is a secondary text link.
+- Rail is a clean timestamp list with hairlines. Topic tiles became a numbered editorial index. Student Advantage uses ranked rows with serif numerals. Free Tools uses compact rows with inline tags.
+- News desks lost redundant labels and became index cells. Student offers became scannable ranked rows with big serif numerals, inline warnings plus slim filters. All 34 offers kept in final live order.
+- Footer compacted: normal link size, clean two-part network list, no pending items, no dead space, balanced columns.
+- One button system with pill radius. Pills reserved for filters plus tags. Serif display for hero plus section titles. Sans body at 16.5px. Metadata stays readable graphite.
+- Tests rewritten for the new design contract plus removed internal copy. Final result 832/832 checks passed across two build check cycles.
+
 ## v0.3.4 — 2 January 2027
 
 Higher resolution images after Hriduan order on 2 January 2027. Exact approved design imagery kept with zero substitutes. Parent uploads binaries after the text push.

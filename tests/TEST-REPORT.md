@@ -1,3 +1,30 @@
+# Test report — TechnoGalaxy UI v0.4.0 premium editorial rebuild
+
+Date: 2 January 2027
+Command: `python3 tests/test_site.py`
+Final result: 832/832 checks passed, 0 failed.
+
+Limit stated plainly: width proof rests on CSS audit across 360, 430, 768, 1024, 1440 plus 1920 in dark plus light. No screenshots were taken or faked here. Live visual proof rests on parent browser inspection after push plus Hriduan phone retest.
+
+## Cycle 1 — design system overhaul plus copy cleanup
+
+- tokens.css rewritten: light clean white and graphite, dark true graphite, emerald sparing, amber warning only, radius capped at 12px, header tokens total 94px.
+- site.css rewritten: no outer shell, flat rule sections, slim header with text topic line, contained hero artwork, picks landscape capped at 180px, rail hairline list, numbered topic index, ranked student rows, compact tool rows, news index cells, offers ranked rows with big serif numerals, compact footer, one pill button system.
+- HTML copy cleanup on all six pages: strapline removed, internal language removed, hero evidence stated once, rail metadata cleaned, redundant desk labels removed, footer pending items plus developer note removed, offer rank markup rebuilt for big numerals.
+- First test run: 706/747. Every failure traced to an obsolete v0.3.x assertion or removed copy. Test suite updated to the v0.4.0 contract. Rerun 832/832 passed.
+
+## Cycle 2 — audit plus refinement
+
+- Rank 34 grid conflict caught by inspection: final offer row now uses its own two-column grid with no inherited grid areas.
+- Section heading styles unified: serif display for module plus panel headings, evidence heading carries the section rule.
+- Contrast measured: light text on white 17.76, light muted 7.92, light emerald 7.68, dark text 17.5, dark muted 10.4, dark emerald 9.16, primary button 6.27 light and 5.34 dark, promise panel text 13.38. Every pair clears WCAG AA.
+- Local serve smoke: home, news, student offers, about, contact, 404, stylesheet, tokens plus hero artwork all HTTP 200.
+- Radius audit: only 4px focus, 8px small plus 999px pill values remain. No 19px to 26px box radii survive.
+- Internal copy grep across all pages returns zero hits for command centre, lead slot, verified draft, research draft, draft dated, pending approval, developer targets note, reading aside plus strapline.
+- Final rerun 832/832 checks passed.
+
+---
+
 # Test report — TechnoGalaxy UI v0.3.4 higher resolution images
 
 Date: 2 January 2027
