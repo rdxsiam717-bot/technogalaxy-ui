@@ -20,7 +20,7 @@ img{max-width:100%}
 .main-nav{display:flex;flex-wrap:nowrap;gap:2px 15px;flex:0 1 auto;align-items:center}
 .main-nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 1px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;white-space:nowrap}
 .main-nav a:hover,.main-nav a[aria-current="page"]{border-bottom-color:var(--accent)}
-.search-pill{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px 8px 2px 14px;flex:0 1 300px;margin-left:auto;min-height:42px;min-width:190px}
+.search-pill{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px 8px 2px 14px;flex:0 1 300px;margin-left:auto;min-height:42px;min-width:0}
 .search-icon{width:17px;height:17px;color:var(--muted);flex:0 0 auto}
 .search-pill input{border:0;background:transparent;color:var(--text);font:inherit;font-size:.9rem;width:100%;min-width:0;padding:7px 0}
 .search-pill input::placeholder{color:var(--muted);opacity:1}
@@ -145,7 +145,7 @@ img{max-width:100%}
 .tool-tags{margin:0 !important}
 .mini-chip{display:inline-block;background:var(--chip-bg);color:var(--accent-strong);border-radius:999px;padding:2px 9px;font-size:.7rem;font-weight:700;margin:0 4px 4px 0;}
 /* inner page heroes */
-.page-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px);gap:34px;align-items:stretch;margin-bottom:6px}
+.page-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:34px;align-items:stretch;margin-bottom:6px}
 .page-hero .page-h{font-size:clamp(2.2rem,3.5vw,3.2rem)}
 .hero-panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 22px;min-width:0;display:flex;flex-direction:column;box-shadow:var(--card-shadow)}
 .hero-panel h2{margin:0 0 11px;font-size:1rem}
@@ -192,7 +192,7 @@ img{max-width:100%}
 .footer-links li:last-child{border-bottom:0}
 .footer-links a{display:inline-flex;align-items:center;min-height:38px;padding:5px 0;color:var(--text);font-weight:600;text-decoration:none}
 .footer-links a:hover{color:var(--accent-strong);text-decoration:underline}
-.network-links li{display:grid;grid-template-columns:172px minmax(0,1fr);align-items:center;gap:14px;min-height:38px;padding:4px 0}
+.network-links li{display:grid;grid-template-columns:minmax(0,172px) minmax(0,1fr);align-items:center;gap:14px;min-height:38px;padding:4px 0}
 .network-links .net-name{white-space:nowrap}
 .network-links .muted{white-space:nowrap}
 .network-links .net-name{font-weight:700}
@@ -355,4 +355,76 @@ html{scroll-behavior:auto}
 @media (max-width:768px){
 [data-theme="light"] .promise-copy{padding:16px 17px}
 .offer-final-badges{margin-top:4px}
+}
+
+/* v0.3.3 phone screenshot correction: footer first, then every section, mobile to TV */
+/* Global clipping safeguards. Long words plus controls wrap instead of pushing wide. */
+img,svg{max-width:100%}
+p,h1,h2,h3,li,a,span{overflow-wrap:break-word}
+.btn,.chip,.badge,.mini-chip{max-width:100%;white-space:normal;text-align:center}
+.segmented{max-width:100%}
+.brand{min-width:0}
+.search-pill{min-width:0}
+.footer-grid>*{min-width:0}
+.footer-links a{overflow-wrap:anywhere}
+.network-links .net-name,.network-links .muted{min-width:0}
+.card,.pick-card,.topic-tile,.tool-card,.rail-card,.hero-panel{min-width:0}
+@media (max-width:1240px){
+.header-row{gap:14px}
+.main-nav{gap:2px 12px}
+}
+@media (max-width:1024px){
+/* Footer: brand plus Publication share row one. Network spans the full row beneath. No blank column. */
+.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.footer-grid>*:nth-child(3){grid-column:1/-1}
+.network-links li{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+.free-panel{gap:22px}
+.two-col{gap:18px 32px}
+}
+@media (max-width:768px){
+/* Footer stacks full width. Network names plus descriptors wrap freely. */
+.footer-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+.footer-grid>*:nth-child(3){grid-column:auto}
+.footer-brand p{max-width:none}
+.network-links li{grid-template-columns:minmax(0,1fr);gap:1px;padding:7px 0}
+.network-links .net-name{white-space:normal}
+.network-links .muted{white-space:normal}
+.footer-links a{min-height:42px}
+.footer-base{flex-direction:column;gap:4px}
+/* Header plus subnav wrap cleanly. Search takes its own full row. */
+.header-row{gap:12px}
+.search-pill{flex:1 1 100%;order:6}
+.main-nav{order:5;flex:1 1 100%;flex-wrap:wrap;gap:2px 16px}
+.subnav{gap:12px}
+.live-line{white-space:normal;flex-wrap:wrap;margin-left:0}
+.promise-copy{max-width:none}
+[data-theme="dark"] .promise-copy{background:linear-gradient(100deg,rgba(6,24,17,.9),rgba(6,24,17,.72));border:1px solid rgba(75,227,174,.35);border-radius:18px;padding:16px 17px}
+.card,.pick-card{padding:17px}
+}
+@media (max-width:560px){
+.brand-tag{letter-spacing:.16em}
+.btn-subscribe{padding:7px 14px}
+.icon-btn{width:40px;height:40px}
+.chip{padding:5px 12px}
+.hero-actions .btn{flex:1 1 auto}
+.rail-list li{gap:10px}
+.rail-date{flex-basis:auto}
+}
+@media (max-width:430px){
+.brand-name{font-size:1.18rem}
+.brand-tag{font-size:.46rem;letter-spacing:.13em}
+.btn-subscribe{font-size:.84rem;padding:6px 12px}
+.site-header{padding:8px 11px}
+.page-panel{padding:15px}
+.card,.pick-card,.rail-card,.hero-panel{padding:16px}
+.topic-tile{padding:14px}
+.footer-grid{gap:20px}
+}
+@media (max-width:360px){
+.shell{padding:8px}
+.header-row{gap:9px}
+.brand-name{font-size:1.12rem}
+.btn-subscribe{padding:6px 10px}
+.chip{padding:5px 10px;font-size:.84rem}
+.hero-copy{padding:18px 16px}
 }

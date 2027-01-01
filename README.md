@@ -1,6 +1,6 @@
 # TechnoGalaxy UI (technogalaxy-ui)
 
-Final polish v0.3.2. Dated 2 January 2027. Remaining low defects from live visual verification at 1920x959 fixed locally. Parent pushes after this checkpoint. Approved refined merged Editorial Command Centre x Kinetic Magazine design kept exact. Exact artwork crops extracted from the approved concept file. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
+Urgent correction v0.3.3. Dated 2 January 2027. Phone screenshot review found glitchy plus cut-off sections with footers named specially. Footer plus every section audited mobile to TV in dark plus light. Parent pushes after this checkpoint. Approved refined merged Editorial Command Centre x Kinetic Magazine design kept exact. Exact artwork crops extracted from the approved concept file. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
 
 ## Purpose
 
@@ -34,7 +34,7 @@ Premium technology publication front end for TechnoGalaxy. Evidence-led journali
 
 ## Central configuration plus the future custom domain
 
-Every public URL comes from one value: `baseUrl` inside `site.config.json`. Today it holds the GitHub Pages address `https://rdxsiam717-bot.github.io/technogalaxy-ui/`. Internal links stay clean plus relative, so routes work under any base path.
+Every public URL comes from one value: `baseUrl` inside `site.config.json`. Today it holds the GitHub Pages address `https://hriduan-workspace.github.io/technogalaxy-ui/`. Internal links stay clean plus relative, so routes work under any base path.
 
 Exact one-place change for Hriduan later, when the custom domain plus hosting are ready:
 
@@ -63,7 +63,7 @@ Covers routes, relative link resolution, canonical plus Open Graph generation fr
 
 ## Deployment boundary
 
-- Parent handles push plus live verification for this v0.3.2 final polish cycle. Text files push first. The five JPG crops follow through the signed-in GitHub browser route.
+- Parent handles push plus live verification for this v0.3.3 urgent correction cycle. Live address: https://hriduan-workspace.github.io/technogalaxy-ui/ after push. Text files push first. The five JPG crops follow through the signed-in GitHub browser route.
 - Custom domain connection skipped today. No CNAME file. No DNS change.
 - Visible URLs stay professional plus simple with clean routes only. No file-name links anywhere in navigation.
 

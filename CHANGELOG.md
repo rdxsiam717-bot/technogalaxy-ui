@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.3 — 2 January 2027
+
+Urgent correction after Hriduan phone screenshot review on 2 January 2027. Glitchy plus cut-off sections fixed with footers audited specially. Exact approved design, exact artwork plus premium identity kept. Parent pushes after.
+
+- GitHub username renamed. Central baseUrl now holds https://hriduan-workspace.github.io/technogalaxy-ui/ plus build regenerated canonical tags, Open Graph URLs, structured data, sitemap, robots plus site-config.js from that one value. Zero old host references remain in site files. Relative internal links unchanged.
+- Footer: network spans the full tablet row with zero blank column. Under tablet width the footer stacks full width. Network names plus descriptors wrap freely. Footer links wrap anywhere. Columns shrink safely with min-width zero.
+- Header: search takes its own full row on mobile. Navigation wraps on its own row. Brand tag spacing shrinks. Subscribe plus theme controls fit beside the wordmark at 360px.
+- Sections: page hero side panel floor removed. Controls plus long words wrap instead of pushing wide. Dark promise copy rests on a soft panel on mobile with artwork still visible.
+- Audit widths 360, 430, 768, 1024, 1440 plus 1920 in dark plus light by CSS inspection. Screenshot proof on Hriduan phone after push stays the visual gate. Final result 721/721 checks passed.
+
 ## v0.3.2 — 2 January 2027
 
 Final polish cycle after live visual verification at 1920x959. Remaining low defects fixed locally. Parent pushes after. Exact approved design, exact artwork, premium identity plus central config switch kept.

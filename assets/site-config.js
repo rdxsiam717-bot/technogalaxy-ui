@@ -1,1 +1,1 @@
-window.TG_SITE_CONFIG = {"siteName": "TechnoGalaxy", "baseUrl": "https://rdxsiam717-bot.github.io/technogalaxy-ui/"};
+window.TG_SITE_CONFIG = {"siteName": "TechnoGalaxy", "baseUrl": "https://hriduan-workspace.github.io/technogalaxy-ui/"};

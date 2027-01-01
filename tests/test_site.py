@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TechnoGalaxy UI v0.3.2 checks. Stdlib only. Run: python3 tests/test_site.py"""
+"""TechnoGalaxy UI v0.3.3 checks. Stdlib only. Run: python3 tests/test_site.py"""
 import json, os, re, shutil, subprocess, sys, tempfile
 from html.parser import HTMLParser
 
@@ -51,7 +51,7 @@ def main():
     cfg = json.loads(read("site.config.json")); base = cfg["baseUrl"]
     check("config baseUrl ends with slash", base.endswith("/"))
     check("config is the Pages base today",
-          base == "https://rdxsiam717-bot.github.io/technogalaxy-ui/")
+          base == "https://hriduan-workspace.github.io/technogalaxy-ui/")
     titles, descs = set(), set()
     for rel, route in PAGES.items():
         check("route exists " + rel, os.path.exists(os.path.join(ROOT, rel)))
@@ -314,7 +314,7 @@ def main():
     check("dark border clearer than surface", luminance(dark_token("--border")) > luminance(dark_token("--surface")) * 1.8)
     check("horizontal scroll guard", "overflow-x:clip" in css)
     check("subnav consistent gap rhythm", ".subnav .chip-row{flex:0 1 auto;justify-content:flex-start;gap:8px}" in css)
-    check("footer network nowrap rows", ".network-links .net-name{white-space:nowrap}" in css and "grid-template-columns:172px" in css)
+    check("footer network nowrap rows desktop", ".network-links .net-name{white-space:nowrap}" in css and "grid-template-columns:minmax(0,172px)" in css)
     check("footer columns rebalanced", "grid-template-columns:minmax(0,1.05fr) minmax(0,.62fr) minmax(0,1.45fr)" in css)
     check("promise artwork saturated", "saturate(1.3)" in css and "opacity:.92" in css)
     check("rank 34 two-column inner layout", 'offer-card offer-final' in offers and ".offer-final{display:grid" in css)
@@ -342,6 +342,41 @@ def main():
     check("light promise soft panel overlay", '[data-theme="light"] .promise-copy{background:linear-gradient' in css and "backdrop-filter:blur(3px)" in css)
     check("promise artwork still visible rule kept", "saturate(1.3)" in css and "opacity:.92" in css)
     check("no new fixed section heights v032", "height:540px" not in css and "max-height:580px" not in css)
+
+    # ---- v0.3.3 renamed host plus footer mobile correction checks ----
+    old_host = "rdxsiam717" + "-bot"
+    check("new baseUrl host", base == "https://hriduan-workspace.github.io/technogalaxy-ui/")
+    site_files = list(PAGES) + ["site.config.json", "sitemap.xml", "robots.txt",
+        "README.md", "CHANGELOG.md", "MANIFEST.md", "assets/site.css",
+        "assets/tokens.css", "assets/site.js", "assets/site-config.js",
+        "tests/test_site.py", "tests/TEST-REPORT.md", "tools/build_site.py"]
+    for rel in site_files:
+        check("zero old host " + rel, old_host not in read(rel))
+    check("footer names wrap under tablet",
+          "@media (max-width:768px)" in css
+          and ".network-links .net-name{white-space:normal}" in css
+          and ".network-links .muted{white-space:normal}" in css)
+    check("footer stacks full width mobile",
+          ".footer-grid{grid-template-columns:minmax(0,1fr);gap:24px}" in css)
+    check("footer network spans tablet row no blank column",
+          ".footer-grid>*:nth-child(3){grid-column:1/-1}" in css)
+    check("footer columns shrink safely", ".footer-grid>*{min-width:0}" in css)
+    min_widths = [int(x) for x in re.findall(r"(?<!\()min-width:(\d+)px", css)]
+    check("no min-width above 320px", all(x <= 320 for x in min_widths), min_widths)
+    minmax_floors = [int(x) for x in re.findall(r"minmax\((\d+)px", css)]
+    check("no grid minmax floor above 320px", all(x <= 320 for x in minmax_floors), minmax_floors)
+    check("page hero side panel floor removed", "minmax(340px" not in css and "minmax(0,440px)" in css)
+    check("search pill shrinks full row mobile",
+          ".search-pill{flex:1 1 100%;order:6}" in css and ".search-pill{min-width:0}" in css)
+    check("nav wraps own row mobile", ".main-nav{order:5;flex:1 1 100%;flex-wrap:wrap" in css)
+    check("live line wraps mobile", ".live-line{white-space:normal;flex-wrap:wrap" in css)
+    check("brand tag spacing shrinks mobile", ".brand-tag{letter-spacing:.16em}" in css)
+    check("controls wrap safeguards", ".btn,.chip,.badge,.mini-chip{max-width:100%;white-space:normal" in css)
+    check("long words wrap safeguard", "overflow-wrap:break-word" in css)
+    check("footer links wrap anywhere", ".footer-links a{overflow-wrap:anywhere}" in css)
+    check("dark promise copy panel mobile", '[data-theme="dark"] .promise-copy{background:linear-gradient' in css)
+    check("relative internal links kept after host move", 'href="./news/"' in home)
+
 
     failed = [n for n, ok in RESULTS if not ok]
     print("\n%d/%d checks passed" % (len(RESULTS) - len(failed), len(RESULTS)))

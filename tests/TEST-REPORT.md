@@ -1,4 +1,24 @@
-# Test report — TechnoGalaxy UI v0.3.2 final polish
+# Test report — TechnoGalaxy UI v0.3.3 urgent correction
+
+Date: 2 January 2027
+Command: `python3 tests/test_site.py`
+Final result: 721/721 checks passed, 0 failed.
+
+Limit stated plainly: width proof rests on CSS audit across 360, 430, 768, 1024, 1440 plus 1920 in dark plus light. No screenshots were taken or faked here. Hriduan phone retest after push stays the visual gate.
+
+## Cycle — renamed host, footer special audit, full section audit
+
+- Host: site.config.json baseUrl moved to https://hriduan-workspace.github.io/technogalaxy-ui/ plus tools/build_site.py regenerated canonical tags, Open Graph URLs, structured data, sitemap, robots plus assets/site-config.js. Tests scan every site file plus README plus tests for zero old host references. Relative internal links unchanged plus test-proven.
+- Footer special audit: desktop keeps three separated columns with network name plus descriptor rows. At tablet width brand plus Publication share row one plus Network spans the full row beneath, removing the blank column. Under 768px the footer stacks full width, network names plus descriptors wrap with white-space normal, footer links wrap anywhere, footer base stacks. Footer columns carry min-width zero so nothing squeezes past the panel edge.
+- Header: search pill min-width floor removed, search takes its own full row under 768px, navigation wraps on its own row, live date line wraps, brand tag letter spacing shrinks at 560px plus 430px, Subscribe plus theme controls fit beside the wordmark at 360px.
+- Sections: page hero side panel grid floor minmax(340px,440px) replaced with minmax(0,440px). Buttons, chips, badges plus segmented filters wrap within max-width 100 percent. Long words wrap. Dark promise copy gains a soft panel on mobile matching the light treatment. Cards, tiles, rail plus hero panel carry min-width zero.
+- Grid floors: tests prove zero min-width declarations above 320px plus zero grid minmax floors above 320px across the stylesheet. Media query widths excluded from that scan.
+- First run: 720/721 passed. One failure from the min-width scan matching the 1920px TV media query itself. Scan corrected to exclude media queries. Rerun: 721/721 passed.
+- Local smoke test: home, news, student offers, about, contact, 404, stylesheet plus hero artwork all returned HTTP 200.
+
+---
+
+## Previous cycle — v0.3.2 final polish
 
 Date: 2 January 2027
 Command: `python3 tests/test_site.py`
