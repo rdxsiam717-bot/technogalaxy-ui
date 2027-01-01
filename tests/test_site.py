@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TechnoGalaxy UI v0.3.3 checks. Stdlib only. Run: python3 tests/test_site.py"""
+"""TechnoGalaxy UI v0.3.4 checks. Stdlib only. Run: python3 tests/test_site.py"""
 import json, os, re, shutil, subprocess, sys, tempfile
 from html.parser import HTMLParser
 
@@ -376,6 +376,49 @@ def main():
     check("footer links wrap anywhere", ".footer-links a{overflow-wrap:anywhere}" in css)
     check("dark promise copy panel mobile", '[data-theme="dark"] .promise-copy{background:linear-gradient' in css)
     check("relative internal links kept after host move", 'href="./news/"' in home)
+
+
+    # ---- v0.3.4 higher resolution image checks ----
+    def jpeg_size(path):
+        with open(path, "rb") as fh:
+            data = fh.read()
+        i = 2
+        while i < len(data) - 9:
+            if data[i] != 0xFF:
+                i += 1; continue
+            marker = data[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2):
+                h = int.from_bytes(data[i + 5:i + 7], "big")
+                w = int.from_bytes(data[i + 7:i + 9], "big")
+                return w, h
+            length = int.from_bytes(data[i + 2:i + 4], "big")
+            i += 2 + length
+        return 0, 0
+    min_dims = {"hero-chip-circuit.jpg": (1100, 1400),
+                "pick-chips-circuit.jpg": (1100, 600),
+                "pick-security-lock.jpg": (1100, 600),
+                "pick-web-laptop.jpg": (1100, 600),
+                "less-noise-circuit.jpg": (1100, 600)}
+    actual_dims = {}
+    for img, (mw, mh) in min_dims.items():
+        w, h = jpeg_size(os.path.join(ROOT, "assets", img))
+        actual_dims[img] = (w, h)
+        check("image min dimensions " + img, w >= mw and h >= mh, (w, h))
+    for rel in PAGES:
+        html = read(rel)
+        for tag in re.findall(r"<img[^>]*>", html):
+            src = re.search(r'src="([^"]+)"', tag).group(1)
+            name = os.path.basename(src)
+            if name not in actual_dims:
+                continue
+            wm = re.search(r'width="(\d+)"', tag)
+            hm = re.search(r'height="(\d+)"', tag)
+            check("img attrs match file " + rel + " " + name,
+                  wm and hm and (int(wm.group(1)), int(hm.group(1))) == actual_dims[name], tag)
+            want = "eager" if name == "hero-chip-circuit.jpg" else "lazy"
+            check("img loading " + rel + " " + name,
+                  'loading="%s"' % want in tag, tag)
+            check("img alt kept " + rel + " " + name, 'alt="' in tag and 'alt=""' not in tag, tag)
 
 
     failed = [n for n, ok in RESULTS if not ok]

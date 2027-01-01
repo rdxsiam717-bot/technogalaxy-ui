@@ -1,10 +1,23 @@
-# Test report — TechnoGalaxy UI v0.3.3 urgent correction
+# Test report — TechnoGalaxy UI v0.3.4 higher resolution images
 
 Date: 2 January 2027
 Command: `python3 tests/test_site.py`
-Final result: 721/721 checks passed, 0 failed.
+Final result: 750/750 checks passed, 0 failed.
 
-Limit stated plainly: width proof rests on CSS audit across 360, 430, 768, 1024, 1440 plus 1920 in dark plus light. No screenshots were taken or faked here. Hriduan phone retest after push stays the visual gate.
+Limit stated plainly: native concept crops are small. Upscaling adds pixels without inventing detail, so full-size viewing shows acceptable softness, strongest on the three Editor's Picks. Display sizes downscale every file. Width proof rests on CSS audit across 360, 430, 768, 1024, 1440 plus 1920 in dark plus light. No screenshots were taken or faked here. Hriduan phone retest after push stays the visual gate.
+
+## Cycle — higher resolution exact artwork
+
+- Source: approved concept 2048x1152. Largest clean crop boundaries located by template matching plus visual boundary checks. Expanded trial crops that caught carousel dots, headline fragments plus panel text were rejected and tightened.
+- Native crops: hero 250x298, pick chips 130x76, pick security 120x76, pick web 124x76, Less noise 190x144.
+- Processing: PIL Lanczos upscale, contrast 1.04, colour 1.05, unsharp mask radius 2.0 percent 80 threshold 2, quality 92 progressive JPG, same filenames.
+- Results: hero 1500x1788 at 349,139 bytes. Pick chips 1170x684 at 110,588 bytes. Pick security 1140x722 at 108,161 bytes. Pick web 1178x722 at 77,966 bytes. Less noise 1140x864 at 83,247 bytes.
+- Every output opened and verified by eye: exact subject, zero UI text inside crops, zero living creatures. TG-1 lettering on the chip is part of the artwork itself.
+- HTML: width plus height attributes match files exactly on all eight image tags. Hero eager. Picks plus Less noise lazy. Alt text unchanged. Layout shift prevented through reserved aspect ratios.
+- Bangladesh map check: searched every page. No map image exists. Bangladesh appears in text only.
+- Tests extended: minimum dimensions per image, attribute match against parsed JPEG headers, loading mode plus alt text per tag. Twenty-nine new checks. Full suite 750/750 passed first run.
+
+---
 
 ## Cycle — renamed host, footer special audit, full section audit
 

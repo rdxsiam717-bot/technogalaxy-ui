@@ -1,6 +1,6 @@
 # TechnoGalaxy UI (technogalaxy-ui)
 
-Urgent correction v0.3.3. Dated 2 January 2027. Phone screenshot review found glitchy plus cut-off sections with footers named specially. Footer plus every section audited mobile to TV in dark plus light. Parent pushes after this checkpoint. Approved refined merged Editorial Command Centre x Kinetic Magazine design kept exact. Exact artwork crops extracted from the approved concept file. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
+Higher resolution images v0.3.4. Dated 2 January 2027. Every image replaced with a higher resolution version re-extracted from the approved concept at the largest clean crop boundaries, then upscaled with Lanczos plus unsharp mask plus slight contrast and colour lift. Hero now 1500x1788. Picks plus Less noise now above 1100px wide. Width plus height attributes match the files exactly with hero eager plus the rest lazy, so layout shift stays prevented mobile to TV in dark plus light. Parent pushes after this checkpoint. Approved refined merged Editorial Command Centre x Kinetic Magazine design kept exact. Exact artwork crops extracted from the approved concept file. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
 
 ## Purpose
 
@@ -27,7 +27,7 @@ Premium technology publication front end for TechnoGalaxy. Evidence-led journali
 - `assets/site.js` — theme toggle, live date, search, filters, bookmarks, Listen.
 - `assets/site-config.js` — runtime mirror of the central configuration. Generated. Never edit by hand.
 - `assets/technogalaxy-logo.svg` — logo artwork.
-- `assets/hero-chip-circuit.jpg` plus `assets/pick-chips-circuit.jpg` plus `assets/pick-security-lock.jpg` plus `assets/pick-web-laptop.jpg` plus `assets/less-noise-circuit.jpg` — exact artwork crops from the approved concept, verified by eye, zero living creatures. Binary files upload through the signed-in GitHub browser route after the text push.
+- `assets/hero-chip-circuit.jpg` plus `assets/pick-chips-circuit.jpg` plus `assets/pick-security-lock.jpg` plus `assets/pick-web-laptop.jpg` plus `assets/less-noise-circuit.jpg` — exact artwork crops from the approved concept at higher resolution, verified by eye, zero UI text inside crops, zero living creatures. No map image exists on this site. Bangladesh appears in text only, so no map needed replacing. Binary files upload through the signed-in GitHub browser route after the text push.
 - `site.config.json` — the single central configuration for every public URL.
 - `tools/build_site.py` — regenerates canonical tags, Open Graph URLs, structured data, sitemap, robots plus `assets/site-config.js` from `site.config.json`.
 - `tests/test_site.py` — full check suite. Stdlib only.
@@ -63,7 +63,7 @@ Covers routes, relative link resolution, canonical plus Open Graph generation fr
 
 ## Deployment boundary
 
-- Parent handles push plus live verification for this v0.3.3 urgent correction cycle. Live address: https://hriduan-workspace.github.io/technogalaxy-ui/ after push. Text files push first. The five JPG crops follow through the signed-in GitHub browser route.
+- Parent handles push plus live verification for this v0.3.4 higher resolution image cycle. Live address: https://hriduan-workspace.github.io/technogalaxy-ui/ after push. Text files push first. The five JPG crops follow through the signed-in GitHub browser route.
 - Custom domain connection skipped today. No CNAME file. No DNS change.
 - Visible URLs stay professional plus simple with clean routes only. No file-name links anywhere in navigation.
 

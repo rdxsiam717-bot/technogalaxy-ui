@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.4 — 2 January 2027
+
+Higher resolution images after Hriduan order on 2 January 2027. Exact approved design imagery kept with zero substitutes. Parent uploads binaries after the text push.
+
+- All five images re-extracted from the approved concept at the largest clean crop boundaries, excluding UI text, badges, bookmark icons plus carousel dots. Upscaled with PIL Lanczos plus unsharp mask plus slight contrast and colour enhancement. Saved quality 92 progressive JPG under the same filenames.
+- hero-chip-circuit.jpg: 476x588 at 69,531 bytes became 1500x1788 at 349,139 bytes.
+- pick-chips-circuit.jpg: 384x204 at 18,709 bytes became 1170x684 at 110,588 bytes.
+- pick-security-lock.jpg: 396x204 at 18,842 bytes became 1140x722 at 108,161 bytes.
+- pick-web-laptop.jpg: 402x204 at 13,518 bytes became 1178x722 at 77,966 bytes.
+- less-noise-circuit.jpg: 364x256 at 14,003 bytes became 1140x864 at 83,247 bytes.
+- Honest limit: native concept crops are small, so full-size viewing shows acceptable upscale softness. No new detail was invented. Display sizes downscale the files, so cards plus hero render crisp with premium identity plus dark and light parity kept.
+- Every img tag carries width plus height attributes matching its file exactly. Hero loads eager with high fetch priority. Picks plus Less noise load lazy. Alt text unchanged.
+- Bangladesh map check confirmed: no map image exists on this site. Bangladesh appears in text only, so no map needed replacing.
+- Tests extended for minimum image dimensions, attribute match, loading mode plus alt text on every image tag. Final result 750/750 checks passed.
+
 ## v0.3.3 — 2 January 2027
 
 Urgent correction after Hriduan phone screenshot review on 2 January 2027. Glitchy plus cut-off sections fixed with footers audited specially. Exact approved design, exact artwork plus premium identity kept. Parent pushes after.
