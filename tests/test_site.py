@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TechnoGalaxy UI v0.3.1 checks. Stdlib only. Run: python3 tests/test_site.py"""
+"""TechnoGalaxy UI v0.3.2 checks. Stdlib only. Run: python3 tests/test_site.py"""
 import json, os, re, shutil, subprocess, sys, tempfile
 from html.parser import HTMLParser
 
@@ -320,11 +320,28 @@ def main():
     check("rank 34 two-column inner layout", 'offer-card offer-final' in offers and ".offer-final{display:grid" in css)
     check("free panel tops aligned", ".free-panel{display:grid" in css and "align-items:start" in css.split(".free-panel{display:grid")[1].split("}")[0])
     for rel in ("about/index.html", "contact/index.html"):
-        check("two-column panels " + rel, read(rel).count('class="two-col"') >= 1)
+        check("two-column panels " + rel, read(rel).count('class="two-col') >= 1)
     check("contact side content steps", 'class="steps"' in contact_html and "What happens next" in contact_html)
     check("evidence cards carry foot badges", news.count("card-badge") == 4)
     check("hero panel distributes content", "align-content:space-evenly" in css)
     check("no fixed section heights", "max-height:580px" not in css and "height:540px" not in css)
+
+    # ---- v0.3.2 final polish checks ----
+    check("about ownership columns balanced class", 'class="two-col ownership-cols"' in read("about/index.html"))
+    check("ownership network copy in left column", read("about/index.html").index("Network neighbours today") < read("about/index.html").index("Mizan holds two percent"))
+    check("ownership badges pin column bottom", "ownership-badges" in read("about/index.html") and ".ownership-cols>div{justify-content:space-between" in css)
+    check("inner hero intro centres vertically", ".page-hero>div:first-child{display:flex;flex-direction:column;justify-content:center" in css)
+    check("panel closing lines tight", ".panel-close{margin:16px 0 0}" in css and ".card-panel>p:last-child{margin-bottom:0}" in css)
+    check("evidence cards distribute rows", "#evidence-standard .card{justify-content:space-between}" in css)
+    check("free panel columns stretch plus distribute", ".free-panel{align-items:stretch}" in css and ".free-badges{margin:auto 0 0" in css)
+    check("offer cards distribute rows", ".offers-grid .offer-card{justify-content:space-between}" in css)
+    check("rank 34 columns share bottom baseline", ".offer-final{align-items:stretch}" in css and ".offer-final-badges{margin:auto 0 0" in css and "Closed programme" in offers)
+    check("newsletter actions inside left column", 'class="hero-actions newsletter-actions"' in contact_html and ".newsletter-actions{margin:auto 0 0" in css)
+    check("tool cards fill rows tags at bottom", ".tool-card{display:flex;flex-direction:column;justify-content:space-between" in css and "grid-auto-rows:1fr" in css)
+    check("tool limits stated honestly", "Idle clusters pause after thirty days" in home and "Commercial use stays outside the hobby tier" in home)
+    check("light promise soft panel overlay", '[data-theme="light"] .promise-copy{background:linear-gradient' in css and "backdrop-filter:blur(3px)" in css)
+    check("promise artwork still visible rule kept", "saturate(1.3)" in css and "opacity:.92" in css)
+    check("no new fixed section heights v032", "height:540px" not in css and "max-height:580px" not in css)
 
     failed = [n for n, ok in RESULTS if not ok]
     print("\n%d/%d checks passed" % (len(RESULTS) - len(failed), len(RESULTS)))

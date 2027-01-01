@@ -1,6 +1,6 @@
 # TechnoGalaxy UI (technogalaxy-ui)
 
-Fix cycle v0.3.1. Dated 1 January 2027. Every defect from live visual re-inspection at 1920px fixed locally. Parent pushes after this checkpoint. Approved refined merged Editorial Command Centre x Kinetic Magazine design kept exact. Exact artwork crops extracted from the approved concept file. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
+Final polish v0.3.2. Dated 2 January 2027. Remaining low defects from live visual verification at 1920x959 fixed locally. Parent pushes after this checkpoint. Approved refined merged Editorial Command Centre x Kinetic Magazine design kept exact. Exact artwork crops extracted from the approved concept file. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
 
 ## Purpose
 
@@ -63,7 +63,7 @@ Covers routes, relative link resolution, canonical plus Open Graph generation fr
 
 ## Deployment boundary
 
-- Parent handles push plus live verification for this v0.3.1 fix cycle. Text files push first. The five JPG crops follow through the signed-in GitHub browser route.
+- Parent handles push plus live verification for this v0.3.2 final polish cycle. Text files push first. The five JPG crops follow through the signed-in GitHub browser route.
 - Custom domain connection skipped today. No CNAME file. No DNS change.
 - Visible URLs stay professional plus simple with clean routes only. No file-name links anywhere in navigation.
 

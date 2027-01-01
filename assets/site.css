@@ -292,3 +292,67 @@ section[id],article[id],main [id]{scroll-margin-top:250px}
 html{scroll-behavior:auto}
 *{transition:none !important;animation:none !important}
 }
+
+/* v0.3.2 final polish: balanced columns, distributed rows, trimmed panel bottoms */
+/* Inner hero intro centres against its side panel. No dead strip underneath. */
+.page-hero>div:first-child{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.page-hero .standfirst{margin-bottom:0}
+.hero-panel{padding:18px 22px}
+.hero-panel ul{gap:9px}
+/* Panel closing lines sit tight to the panel edge. */
+.card-panel>p:last-child{margin-bottom:0}
+.panel-close{margin:16px 0 0}
+.page-inner>.module.card-panel{padding-bottom:clamp(18px,2vw,24px)}
+.two-col{align-items:stretch}
+.two-col>div{display:flex;flex-direction:column;min-width:0}
+.two-col>div>p:last-child{margin-bottom:0}
+/* About ownership columns end on one baseline. */
+.ownership-cols>div{justify-content:space-between;gap:14px}
+.ownership-badges{margin:0}
+/* Contact newsletter actions pin to the left column bottom. */
+.newsletter-cols>div{justify-content:space-between}
+.newsletter-actions{margin:auto 0 0;padding-top:16px}
+#newsletter .proof-lines{flex:1;align-content:space-evenly}
+/* News evidence cards distribute rows. Badge ends the card. */
+#evidence-standard .card{justify-content:space-between}
+#evidence-standard .card-badge{margin-top:6px}
+/* Student offers free-badge panel columns stretch plus distribute. */
+.free-panel{align-items:stretch}
+.free-panel>div{display:flex;flex-direction:column;min-width:0}
+.free-badges{margin:auto 0 0;padding-top:14px}
+.free-panel .proof-lines{margin-top:0;align-content:space-evenly}
+/* Offer cards distribute rank, copy, warning plus footer. No concentrated gap. */
+.offers-grid .offer-card{justify-content:space-between}
+.offers-grid .card-foot{margin-top:6px;padding-top:8px}
+.offers-grid .offer-card .warn{margin-top:0}
+/* Rank 34 columns stretch. Badges plus footer share the bottom baseline. */
+.offer-final{align-items:stretch}
+.offer-final-copy,.offer-final-side{display:flex;flex-direction:column;min-width:0}
+.offer-final-copy p{margin:0 0 10px}
+.offer-final-badges{margin:auto 0 0;padding-top:12px}
+.offer-final-side .warn{margin-top:0}
+.offer-final-side>p{margin:0 0 10px}
+.offer-final .card-foot{margin-top:auto;padding-top:12px}
+/* Promise panels: tighter vertical rhythm in every theme. */
+.module.promise{padding-top:clamp(20px,2.3vw,28px);padding-bottom:clamp(20px,2.3vw,28px)}
+.promise-copy p{margin-bottom:8px}
+.promise-copy .text-link{min-height:32px}
+/* Light theme Less noise copy rests on a soft panel. Artwork stays visible around it. */
+[data-theme="light"] .promise-copy{background:linear-gradient(100deg,rgba(255,253,247,.92),rgba(255,253,247,.74));border:1px solid rgba(216,203,174,.85);border-radius:18px;padding:18px 20px;box-shadow:0 6px 22px rgba(24,48,36,.08);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+/* Free Tools cards fill their rows. Tags end each card. */
+.duo-grid .tools-grid{grid-auto-rows:1fr;align-content:stretch}
+.tool-card{display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+.tool-card h3{margin:0}
+.tool-card p{margin:0}
+.tool-tags{margin-top:auto !important;padding-top:5px}
+@media (max-width:1024px){
+.page-hero>div:first-child{justify-content:flex-start}
+.free-panel .proof-lines{align-content:start}
+#newsletter .proof-lines{align-content:start}
+.ownership-cols>div{justify-content:flex-start}
+.newsletter-actions{margin-top:16px;padding-top:0}
+}
+@media (max-width:768px){
+[data-theme="light"] .promise-copy{padding:16px 17px}
+.offer-final-badges{margin-top:4px}
+}

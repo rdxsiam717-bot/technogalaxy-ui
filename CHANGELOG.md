@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.2 — 2 January 2027
+
+Final polish cycle after live visual verification at 1920x959. Remaining low defects fixed locally. Parent pushes after. Exact approved design, exact artwork, premium identity plus central config switch kept.
+
+- News: evidence closing line sits tight to the panel edge. Inner hero intro centres against its side panel with zero dead strip underneath.
+- Student offers: free-badge plus closing panels trimmed at the bottom. Rank 34 columns share one bottom baseline through stretch plus bottom badges. Offer cards distribute rank, copy, warning plus footer rows.
+- About: ownership columns rebalanced. Network copy moved to the left column. Both columns end together. Standards panel bottom strip removed.
+- Contact: newsletter actions pin to the left column bottom. Empty bottom strip removed.
+- Home: Free Tools cards fill their rows with tags ending each card plus honest limit lines added. Light theme Less noise copy rests on a soft translucent panel with artwork still visible around it.
+- Natural heights throughout. Zero section clipping. Zero horizontal scroll. Final result 685/685 checks passed.
+
 ## v0.3.1 — 1 January 2027
 
 Fix cycle after live visual re-inspection at 1920px. Every listed defect fixed locally. Parent pushes after. Exact approved refined merged design plus exact concept JPG artwork kept.

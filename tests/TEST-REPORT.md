@@ -1,4 +1,31 @@
-# Test report — TechnoGalaxy UI v0.3.1 fix cycle
+# Test report — TechnoGalaxy UI v0.3.2 final polish
+
+Date: 2 January 2027
+Command: `python3 tests/test_site.py`
+Final result: 685/685 checks passed, 0 failed.
+
+Limit stated plainly: proof in this cycle rests on CSS audit plus the parent live visual verification at 1920x959 that listed these defects. No screenshots were taken or faked here. Live re-inspection after push remains the visual gate.
+
+## Cycle — remaining low defects, fix, test
+
+- News evidence panel: closing line gained the tight panel-close rule. Default paragraph bottom margin removed inside panels. Panel bottom padding trimmed.
+- News hero: intro column centres vertically against the side panel. Side panel padding plus list gap tightened. Dead space under the intro removed.
+- Student offers free-badge panel: columns stretch. Badges pin to the left column bottom. Checklist rows distribute through the full column height.
+- Student offers closing promise panel: vertical padding trimmed. Copy margins tightened.
+- Rank 34: columns stretch. Left column gained honest Closed programme badges pinned to the bottom. Footer pins to the right column bottom. Both columns end on one baseline.
+- Offer cards: rows distribute through justify space-between. Concentrated gap above footers removed.
+- About ownership panel: network paragraph moved into the left column. Both columns hold two blocks plus distribute to a shared bottom. Standards panel closing line tightened.
+- Contact newsletter: actions moved inside the left column plus pin to its bottom. Checklist distributes through the right column. Empty bottom strip removed.
+- Home Free Tools: grid rows equalise. Cards run flex column with tags ending each card. Honest limit lines added to every tool description.
+- Light theme Less noise: copy rests on a soft translucent ivory panel with blur plus hairline border. Circuit artwork stays visible around the panel. Dark theme unchanged.
+
+First run after fixes: 669/670 passed. One failure: the two-column count check matched the exact old class string after About gained its ownership modifier class. Check widened plus fifteen v0.3.2 checks added. Rerun: 685/685 passed.
+
+Width audit by CSS inspection across 360, 430, 768, 1024, 1440 plus 1920: zero fixed section heights, zero new overflow clipping, horizontal scroll guard kept, mobile overrides reset column distribution to natural stacking. Filtered tool grids keep equal rows with hidden cards removed from flow.
+
+---
+
+## Previous cycle — v0.3.1 fix cycle
 
 Date: 1 January 2027
 Command: `python3 tests/test_site.py`
