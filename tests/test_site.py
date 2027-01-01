@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TechnoGalaxy UI v0.3.0 checks. Stdlib only. Run: python3 tests/test_site.py"""
+"""TechnoGalaxy UI v0.3.1 checks. Stdlib only. Run: python3 tests/test_site.py"""
 import json, os, re, shutil, subprocess, sys, tempfile
 from html.parser import HTMLParser
 
@@ -135,7 +135,7 @@ def main():
     check("no invented evidence scores", not re.search(r"Evidence\s*(?:Score\s*)?\d", home))
 
     offers = read("student-offers/index.html")
-    check("34 offer cards", offers.count('class="card offer-card"') == 34)
+    check("34 offer cards", offers.count('class="card offer-card') == 34)
     names = re.findall(r'<p class="offer-rank">Rank \d+ of 34</p><h3>(.*?)</h3>', offers)
     check("34 offer names parsed", len(names) == 34, len(names))
     check("offer order first plus last",
@@ -253,12 +253,12 @@ def main():
     check("single hero Listen control", hero_block.count("data-listen") == 1,
           hero_block.count("data-listen"))
     check("consistent listen pills", home.count("listen-pill") == 4)
-    check("hero height token range", "min-height:540px" in css and "max-height:580px" in css)
+    check("hero natural height no cap", ".hero{display:grid" in css and "max-height:none" in css and "max-height:580px" not in css)
     check("hero artwork fade mask", ".hero-art::before" in css and "linear-gradient(90deg" in css)
-    check("duo panels natural height", "align-items:start" in css)
+    check("duo panels balanced stretch", ".duo-grid{display:grid" in css and "align-items:stretch" in css)
     check("segmented filter distinct", ".segmented" in css and 'chip-row segmented' in home)
     check("footer network columns", "network-links" in css and 'class="net-name"' in home)
-    check("dark surface separation tokens", "--surface:#0e241a" in tok_all and "--border:#2c5240" in tok_all)
+    check("dark surface separation tokens", "--surface:#132f22" in tok_all and "--border:#3d7057" in tok_all)
     check("dark button toned mint", "--btn-bg:#0e7a55" in tok_all)
     check("placeholder readable rule", "input::placeholder" in css)
     check("warning border token both themes", tok_all.count("--warn-border") == 2)
@@ -297,6 +297,34 @@ def main():
             check("img resolves " + rel + " " + src,
                   os.path.exists(os.path.normpath(os.path.join(page_dir, src))), src)
     check("no svg hero artwork left", 'class="chip-art"' not in home and 'class="pick-art" viewBox' not in home)
+
+
+    # ---- v0.3.1 defect-fix checks ----
+    check("tool tag labels carry spaces", home.count(">No card<") >= 8 and home.count(">Free tier<") >= 7)
+    check("no squashed tag labels", ">nocard<" not in home and ">freetier<" not in home and "Nocard" not in home and "Freetier" not in home)
+    check("mini chip keeps label case", "text-transform:capitalize" not in css)
+    hero_css = css.split(".hero{display:grid")[1].split("}")[0]
+    check("hero checklist not in fixed-height container", "max-height:none" in hero_css and "overflow:visible" in hero_css and "height:" not in hero_css.replace("min-height:0","").replace("max-height:none",""))
+    check("hero proof measure widened", ".hero .proof-lines" in css and "max-width:54ch" in css)
+    def dark_token(name):
+        dark = tok_all.split('[data-theme="dark"]')[1]
+        return re.search(re.escape(name) + r":(#[0-9a-f]{6})", dark).group(1)
+    steps = [luminance(dark_token(n)) for n in ("--bg", "--panel", "--surface", "--surface-2")]
+    check("dark surface steps rise bg panel surface surface-2", steps == sorted(steps) and steps[1] > steps[0] * 2 and steps[2] > steps[1] * 1.5 and steps[3] > steps[2] * 1.4, steps)
+    check("dark border clearer than surface", luminance(dark_token("--border")) > luminance(dark_token("--surface")) * 1.8)
+    check("horizontal scroll guard", "overflow-x:clip" in css)
+    check("subnav consistent gap rhythm", ".subnav .chip-row{flex:0 1 auto;justify-content:flex-start;gap:8px}" in css)
+    check("footer network nowrap rows", ".network-links .net-name{white-space:nowrap}" in css and "grid-template-columns:172px" in css)
+    check("footer columns rebalanced", "grid-template-columns:minmax(0,1.05fr) minmax(0,.62fr) minmax(0,1.45fr)" in css)
+    check("promise artwork saturated", "saturate(1.3)" in css and "opacity:.92" in css)
+    check("rank 34 two-column inner layout", 'offer-card offer-final' in offers and ".offer-final{display:grid" in css)
+    check("free panel tops aligned", ".free-panel{display:grid" in css and "align-items:start" in css.split(".free-panel{display:grid")[1].split("}")[0])
+    for rel in ("about/index.html", "contact/index.html"):
+        check("two-column panels " + rel, read(rel).count('class="two-col"') >= 1)
+    check("contact side content steps", 'class="steps"' in contact_html and "What happens next" in contact_html)
+    check("evidence cards carry foot badges", news.count("card-badge") == 4)
+    check("hero panel distributes content", "align-content:space-evenly" in css)
+    check("no fixed section heights", "max-height:580px" not in css and "height:540px" not in css)
 
     failed = [n for n, ok in RESULTS if not ok]
     print("\n%d/%d checks passed" % (len(RESULTS) - len(failed), len(RESULTS)))

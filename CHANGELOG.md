@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.1 — 1 January 2027
+
+Fix cycle after live visual re-inspection at 1920px. Every listed defect fixed locally. Parent pushes after. Exact approved refined merged design plus exact concept JPG artwork kept.
+
+- Hero checklist clipping removed. Hero holds natural height with overflow visible, wider proof measure plus deeper bottom padding.
+- Dark surface steps strengthened from page background through shell, cards plus borders with subtle card shadows.
+- Subnav chips hold one consistent gap rhythm with the date line anchored right.
+- Less noise, evidence, ownership, corrections, newsletter, free-badge plus closing panels rebalanced with two-column content, distributed rows, saturated artwork plus natural heights.
+- Free Tools tags now read No card plus Free tier with spaces.
+- Footer grid rebalanced with separated columns plus nowrap network rows on shared baselines.
+- Rank 34 became a two-column closing card filling its row professionally.
+- Inner heroes use a fixed-measure side panel with distributed checklist rows.
+- Clipping audit across 360, 430, 768, 1024, 1440 plus 1920 widths by CSS inspection. Mobile, tablet, laptop plus TV screenshot proof remains outstanding. Stated plainly in tests/TEST-REPORT.md.
+- Two test cycles documented. Final result 670/670 checks passed.
+
 ## v0.3.0 — 1 January 2027
 
 Concept-exact correction cycle after live visual inspection at 1920x959. Every listed defect fixed locally. Parent handles push plus live verification. Custom domain skipped with one central baseUrl switch in site.config.json.
