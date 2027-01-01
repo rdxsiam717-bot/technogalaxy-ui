@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TechnoGalaxy UI v0.4.0 checks. Stdlib only. Run: python3 tests/test_site.py"""
+"""TechnoGalaxy UI v0.5.0 checks. Stdlib only. Run: python3 tests/test_site.py"""
 import json, os, re, shutil, subprocess, sys, tempfile
 from html.parser import HTMLParser
 
@@ -121,7 +121,7 @@ def main():
                    "Evidence checked", "Sources linked", "Live Briefing",
                    "More perspective", "No Card", "Free Tier",
                    "game-verse.live", "unibuddy-bd.vercel.app",
-                   "Voice AI studio", "Parent company, planned",
+                   "Interconnected", "Consortium hub", "Live journal",
                    "Evidence led. Sources linked."]:
         check("home contains " + needle, needle.lower() in home.lower())
     check("three numbered picks",
@@ -328,7 +328,7 @@ def main():
 
     # ---- v0.3.2 final polish checks ----
     check("about ownership columns balanced class", 'class="two-col ownership-cols"' in read("about/index.html"))
-    check("ownership network copy in left column", read("about/index.html").index("Network neighbours today") < read("about/index.html").index("Mizan holds two percent"))
+    check("ownership network copy in left column", read("about/index.html").index("Interconnected neighbours today") < read("about/index.html").index("Mizan holds two percent"))
     check("ownership badges present", "ownership-badges" in read("about/index.html"))
     check("inner hero aligned centre", ".page-hero{display:grid" in css and "align-items:center" in css)
     check("panel closing lines tight", ".panel-close{margin:20px 0 0" in css)
@@ -454,14 +454,98 @@ def main():
         html = read(rel)
         m = re.search(r'placeholder="([^"]+)"', html)
         check("placeholder short " + rel, m and m.group(1) == "Search stories and tools" and len(m.group(1)) <= 24, m.group(1) if m else None)
-        check("stylesheet stamp v042 " + rel, "?v=042" in html and "?v=041" not in html)
+        check("stylesheet stamp v050 " + rel, "?v=050" in html and "?v=042" not in html)
     check("rank 34 standard row structure", "offer-final-copy" not in offers and "offer-final-side" not in offers and '<p class="offer-rank">34<span class="of">of 34</span></p><h3>Claude Startups</h3>' in offers)
     check("rank 34 grid areas match offers", '.offer-final{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"rank name" "rank body" "rank note" "rank foot"' in css)
     check("page hero balanced columns", ".page-hero{grid-template-columns:minmax(0,1.2fr) minmax(0,460px);gap:48px}" in css and ".page-hero .standfirst{max-width:64ch}" in css)
     check("search widened", ".search-pill{flex-basis:300px}" in css)
     check("evidence badge follows text", "#evidence-standard .card-badge{margin-top:14px}" in css)
     check("tool cards bordered surface", ".tool-card{background:var(--surface);border:1px solid var(--border)" in css and ".mini-chip{background:var(--surface-2);border:1px solid var(--border);color:var(--text)" in css)
-    check("footer planned items styled", ".network-links .is-planned{color:var(--muted)" in css and home.count("is-planned") == 3)
+    check("footer planned items gone", "is-planned" not in home)
+
+    # ---- v0.5.0 link discipline plus content deepening checks ----
+    allowed_hosts = {"technogalaxy.tech", "game-verse.live",
+                     "hriduan-workspace.github.io", "unibuddy-bd.vercel.app",
+                     "www.facebook.com", "www.instagram.com"}
+    hub = "https://hriduan-workspace.github.io/omor-consortium/"
+    for rel in PAGES:
+        html = read(rel)
+        hosts = set(re.findall(r'href="https?://([^"/]+)', html))
+        check("link allowlist " + rel, hosts <= allowed_hosts, hosts - allowed_hosts)
+        check("consortium hub linked " + rel, hub in html)
+        check("interconnected footer " + rel,
+              'aria-label="Interconnected"' in html and ">Interconnected<" in html)
+        check("no network footer " + rel, 'aria-label="Network"' not in html)
+        for banned in ("Auralyn", "Punom", "Lexbridge", "BijliBondhu",
+                       "SwiftHaul", "DailyBasket", "Saffron Dine",
+                       "Prianta", "Fawzia Agro", "Community Complex"):
+            check("non-interconnected name absent " + rel + " " + banned,
+                  banned not in html)
+    # rename enforcement: both old foundation names at zero everywhere
+    old_names = ["Omor" + " Foundation", "Farzan" + " Foundation"]
+    for rel in site_files:
+        body = read(rel)
+        for old in old_names:
+            check("old foundation name zero " + rel + " " + old,
+                  body.count(old) == 0, body.count(old))
+    check("Farzana Foundation named once in about copy",
+          read("about/index.html").count("Farzana Foundation") == 1)
+    check("foundation earns no outbound link",
+          "farzana" not in " ".join(
+              h for rel in PAGES for h in parse(rel).links).lower())
+    # social discipline: own channels only
+    social = set()
+    for rel in PAGES:
+        for href in parse(rel).links:
+            if "facebook.com" in href or "instagram.com" in href:
+                social.add(href)
+    check("social links own channels only", social == {
+        "https://www.facebook.com/profile.php?id=61595187130938",
+        "https://www.instagram.com/thetechnogalaxy/"}, social)
+    # offer claim boundary: directory links only, no third-party offer domains
+    offer_hosts = set(re.findall(r'href="https?://([^"/]+)', offers))
+    check("offer links directory plus interconnected only",
+          offer_hosts <= allowed_hosts, offer_hosts)
+    check("offer directory link present",
+          offers.count("https://technogalaxy.tech/students/") >= 34)
+    # content deepening presence
+    deep_needles = {
+        "index.html": ["Coverage in depth", "How verification works",
+                       "Student Advantage top five", "Reading paths",
+                       'class="data-table"'],
+        "news/index.html": ["Every desk in depth",
+                            "Latest verified headlines",
+                            "Hy4.1 flash open weights"],
+        "student-offers/index.html": ["How the ranking works",
+                                      "The 34 offers counted",
+                                      "Eligibility checklist",
+                                      "Card trap glossary",
+                                      "Renewal plus expiry notes",
+                                      "24 of 34", "16 of 34", "6 of 34"],
+        "about/index.html": ["Mission in plain words",
+                             "Standards, claim by claim",
+                             "Corrections process",
+                             "Interconnected websites",
+                             "Farzana Foundation"],
+        "contact/index.html": ["Routes compared", "Correction checklist",
+                               "Tip guidance", "Omor Consortium hub"],
+        "404.html": ["Helpful ways back", "Consortium hub"],
+    }
+    for rel, needles in deep_needles.items():
+        html = read(rel)
+        for needle in needles:
+            check("deep content " + rel + " " + needle, needle in html)
+        check("deep tables " + rel, html.count('class="data-table"') >= (0 if rel == "404.html" else 1))
+    check("home deep tables three", home.count('class="data-table"') == 2)
+    check("offers deep tables four", offers.count('class="data-table"') == 4)
+    check("table responsive wrapper css",
+          ".table-wrap{overflow-x:auto" in css and ".data-table{" in css)
+    check("figure band css", ".figure-band img{" in css)
+    check("steps grid css", ".steps-grid{" in css)
+    for rel in ("news/index.html", "contact/index.html"):
+        check("deep figure lazy " + rel,
+              'class="figure-band"' in read(rel)
+              and 'loading="lazy"' in read(rel))
 
     failed = [n for n, ok in RESULTS if not ok]
     print("\n%d/%d checks passed" % (len(RESULTS) - len(failed), len(RESULTS)))

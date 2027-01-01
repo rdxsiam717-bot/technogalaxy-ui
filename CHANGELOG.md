@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.5.0 — 2 January 2027
+
+Link discipline plus content deepening after Hriduan order on 2 January 2027. This site now brings readers only to genuinely interconnected websites plus the Omor Consortium hub. Nothing else earns an outbound link. Parent pushes after.
+
+- Footer Network column replaced by Interconnected on all six pages: Omor Consortium hub, TechnoGalaxy live journal, GameVerse, UniBuddy preview, News desks plus Student offers. Non-interconnected sister names removed from footer plus about copy.
+- Farzana Foundation named once in about ownership copy as a planned independent charity with separate accounts plus audit. No outbound link until genuine interconnection exists. Both former foundation names enforced at zero occurrences across all site files by tests.
+- Link allowlist enforced by tests. External hosts permitted: technogalaxy.tech, game-verse.live, hriduan-workspace.github.io, unibuddy-bd.vercel.app plus own social channels facebook.com plus instagram.com. Offer cards link only to the live student directory on technogalaxy.tech. No third-party offer domains were present.
+- Home deepened: coverage in depth desk table, six verification steps, Student Advantage top-five benefit plus catch table, reading paths by reader type, security artwork figure.
+- News deepened: every desk in depth table with scope, story types plus evidence focus for nine desks, latest verified headlines from existing rails, chips artwork figure.
+- Student offers deepened: ranking method table, category counts computed from the 34 offers, eligibility checklist, card trap glossary, renewal plus expiry notes from existing warnings, laptop artwork figure.
+- About deepened: mission in plain words, standards claim-by-claim table, six-step corrections process, interconnected websites table.
+- Contact deepened: routes compared table with honest Not stated expectations, correction checklist, tip guidance, consortium hub route, security artwork figure.
+- 404 deepened: helpful ways back cards to internal pages, live journal plus consortium hub.
+- Premium v0.4.2 design system kept: white plus graphite, slim header, no beige. Responsive data tables plus figure bands added. Stylesheet stamp v=050.
+
 ## v0.4.2 — 2 January 2027
 
 Defect fixes after the live browser verdict on v0.4.0. Premium system kept. Parent pushes after.

@@ -137,3 +137,17 @@ First run after fixes: 852/854. Two failures from a 340px grid floor in the wide
 Tests extended for All tab left padding rule, active tab transparent background, placeholder text plus length on every page, v=042 stamp, rank 34 standard row structure, hero column balance, search width, evidence badge spacing, tool card borders plus footer planned styling.
 
 Limit stated plainly: width proof rests on CSS audit. Live visual proof rests on parent browser inspection after push.
+
+## v0.5.0 link discipline plus content deepening cycle — 2 January 2027
+
+Hriduan order: website only brings people to interconnected websites plus Omor Consortium, nothing else. Add more and more honest content throughout. Footer Network replaced by Interconnected on all six pages. Non-interconnected sister names removed from footer plus about copy. Farzana Foundation named once in about copy with no outbound link. Both former foundation names enforced at zero across all site files.
+
+Link audit measured: external hosts across all six pages are technogalaxy.tech, game-verse.live, hriduan-workspace.github.io, unibuddy-bd.vercel.app, www.facebook.com plus www.instagram.com only. Offer cards link only to https://technogalaxy.tech/students/ directory. No third-party offer domains were present. Social links are own TechnoGalaxy channels only.
+
+Content measured by visible words: home 744 to 1340, news 460 to 802, student offers 1736 to 2332, about 465 to 838, contact 370 to 633, 404 127 to 216. Tables added: home 2, news 1, offers 4, about 2, contact 1. Exact artwork figures added to home, news, offers plus contact with lazy loading plus alt text.
+
+Tests extended for link allowlist per page, consortium hub presence, interconnected footer, banned non-interconnected names, both old foundation names at zero, social discipline, offer directory boundary, deep content needles, table counts, responsive table CSS plus figure bands. First run 1146/1147 from a table expectation on 404. Expectation corrected since 404 carries cards instead of a table. Final run: 1147/1147 checks passed.
+
+Local smoke test: home, news, student offers, about, contact, 404, stylesheet plus artwork all returned HTTP 200.
+
+Limit stated plainly: width proof rests on CSS audit mobile to TV in dark plus light. Live visual proof rests on parent browser inspection after push. Email plus newsletter remain Not stated with no fake form. Direct official offer claim links remain behind the live directory.

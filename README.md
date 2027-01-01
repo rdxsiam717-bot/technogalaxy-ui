@@ -18,11 +18,11 @@ Premium technology publication front end for TechnoGalaxy. Evidence-led journali
 
 ## Structure
 
-- `index.html` — home: hero lead story, Live Briefing rail, Latest rail, Editor's Picks 01 to 03, Follow your curiosity, Less noise More perspective, Student Advantage top five, Free Tools Finder.
-- `news/index.html` — topic index plus evidence standard.
-- `student-offers/index.html` — all 34 offers in final live order with search plus filters.
-- `about/index.html` — mission, pillars, editorial standards, planned structure stated plainly.
-- `contact/index.html` — real routes only. Email Not stated. No fake form.
+- `index.html` — home: hero lead story, Live Briefing rail, Latest rail, Editor's Picks 01 to 03, Follow your curiosity, Less noise More perspective, Student Advantage top five, Free Tools Finder, coverage depth table, verification steps, top-five benefit plus catch table, reading paths.
+- `news/index.html` — topic index, evidence standard, every desk in depth table, latest verified headlines.
+- `student-offers/index.html` — all 34 offers in final live order with search plus filters, ranking method table, category counts, eligibility checklist, card trap glossary, renewal notes.
+- `about/index.html` — mission, pillars, editorial standards table, corrections process, interconnected websites, planned structure stated plainly.
+- `contact/index.html` — real routes only, routes compared table, correction checklist, tip guidance. Email Not stated. No fake form.
 - `404.html`, `robots.txt`, `sitemap.xml` — generated public-URL files.
 - `assets/tokens.css` — dark plus light design tokens.
 - `assets/site.css` — layout plus responsive rules for 360, 430, 768, 1024, 1440 plus 1920 widths.
@@ -65,16 +65,19 @@ Covers routes, relative link resolution, canonical plus Open Graph generation fr
 
 ## Deployment boundary
 
-- Parent handles push plus live verification for this v0.3.4 higher resolution image cycle. Live address: https://hriduan-workspace.github.io/technogalaxy-ui/ after push. Text files push first. The five JPG crops follow through the signed-in GitHub browser route.
+- Parent handles push plus live verification for this v0.5.0 link discipline plus content deepening cycle. Live address: https://hriduan-workspace.github.io/technogalaxy-ui/ after push. Text files push first. The five JPG crops follow through the signed-in GitHub browser route.
 - Custom domain connection skipped today. No CNAME file. No DNS change.
 - Visible URLs stay professional plus simple with clean routes only. No file-name links anywhere in navigation.
 
 ## Interlink map
 
-- GameVerse: https://game-verse.live/ — live.
-- UniBuddy: https://unibuddy-bd.vercel.app/ — live preview.
-- Auralyn: named in the footer with site update pending approval. No URL until approval lands.
-- Omor Consortium plus Omor Foundation: planned structure. No URL. Nothing incorporated yet.
+- Omor Consortium hub: https://hriduan-workspace.github.io/omor-consortium/ — planned parent structure hub.
+- TechnoGalaxy journal: https://technogalaxy.tech/ — live journal plus student directory.
+- GameVerse: https://game-verse.live/ — sister publication, live.
+- UniBuddy: https://unibuddy-bd.vercel.app/ — university platform preview.
+- Own social channels only: TechnoGalaxy Facebook Page plus Instagram @thetechnogalaxy.
+- Farzana Foundation: planned independent charity named in about copy only. No link until genuine interconnection exists.
+- Nothing else earns an outbound link. Offer cards link to the live student directory only.
 
 ## Acceptance gates
 
