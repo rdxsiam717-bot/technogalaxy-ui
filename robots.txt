@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rdxsiam717-bot.github.io/technogalaxy-ui/sitemap.xml

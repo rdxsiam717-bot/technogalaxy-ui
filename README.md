@@ -1,2 +1,83 @@
-# technogalaxy-ui
-TechnoGalaxy website UI build and test repository. Approved refined merged design.
+# TechnoGalaxy UI (technogalaxy-ui)
+
+Rebuild v0.2.0. Dated 1 January 2027. Built from scratch to the exact approved design: refined merged Editorial Command Centre x Kinetic Magazine. Push plus GitHub Pages verification authorised by Hriduan for this rebuild. Custom domain connection skipped today by his order. The architecture below stays domain-ready.
+
+## Purpose
+
+Premium technology publication front end for TechnoGalaxy. Evidence-led journalism across AI, computing, security, connected tech, web plus EEE. Student offers ranked honestly with card traps, region walls plus closed programmes labelled in plain sight.
+
+## Locked design
+
+- Rounded premium panel. Mint, emerald plus graphite identity.
+- Dark theme: near-black green-graphite panels with emerald accents plus warm amber micro-accents in chip artwork.
+- Light theme: warm ivory panels with deep emerald accents.
+- Identical modules in identical order in both themes. One DOM. Theme swaps design tokens only.
+- Serif display headlines. Sans body text. System font stacks only. Zero external requests.
+
+## Structure
+
+- `index.html` — home: hero lead card, Live Briefing rail, Latest rail, In this story, Editor's Picks 01 to 03, Follow your curiosity, Less noise More perspective, Student Advantage top five, Free Tools Finder.
+- `news/index.html` — topic index plus evidence standard.
+- `student-offers/index.html` — all 34 offers in final live order with search plus filters.
+- `about/index.html` — mission, pillars, editorial standards, planned structure stated plainly.
+- `contact/index.html` — real routes only. Email Not stated. No fake form.
+- `404.html`, `robots.txt`, `sitemap.xml` — generated public-URL files.
+- `assets/tokens.css` — dark plus light design tokens.
+- `assets/site.css` — layout plus responsive rules for 360, 430, 768, 1024, 1440 plus 1920 widths.
+- `assets/site.js` — theme toggle, live date, search, filters, bookmarks, Listen.
+- `assets/site-config.js` — runtime mirror of the central configuration. Generated. Never edit by hand.
+- `assets/technogalaxy-logo.svg` — logo artwork.
+- `site.config.json` — the single central configuration for every public URL.
+- `tools/build_site.py` — regenerates canonical tags, Open Graph URLs, structured data, sitemap, robots plus `assets/site-config.js` from `site.config.json`.
+- `tests/test_site.py` — full check suite. Stdlib only.
+
+## Central configuration plus the future custom domain
+
+Every public URL comes from one value: `baseUrl` inside `site.config.json`. Today it holds the GitHub Pages address `https://rdxsiam717-bot.github.io/technogalaxy-ui/`. Internal links stay clean plus relative, so routes work under any base path.
+
+Exact one-place change for Hriduan later, when the custom domain plus hosting are ready:
+
+1. Open `site.config.json`.
+2. Change `baseUrl` to the new https address with a trailing slash, for example `https://technogalaxy.tech/`.
+3. Run `python3 tools/build_site.py`.
+4. Commit plus push. Redeployment updates canonical tags, Open Graph URLs, sitemap, robots, structured data plus share URLs everywhere at once.
+
+No other file needs editing for the switch. The test suite proves this path on every run by switching a temporary copy to a test domain plus verifying every output moved together.
+
+## Local run
+
+```bash
+python3 -m http.server 8000
+```
+
+Open `http://127.0.0.1:8000/`. Clean directory routes resolve locally exactly as they do on GitHub Pages.
+
+## Tests
+
+```bash
+python3 tests/test_site.py
+```
+
+Covers routes, relative link resolution, canonical plus Open Graph generation from config, unique metadata, heading order, alt plus ARIA references, home module order, 34 offers, filter plus theme hooks, comma rule across visible copy, placeholder scan, contrast ratios in both themes, breakpoints, JSON-LD parsing plus the full domain switch path. Cycle evidence lives in `tests/TEST-REPORT.md`.
+
+## Deployment boundary
+
+- Push plus GitHub Pages verification authorised for this v0.2.0 rebuild.
+- Custom domain connection skipped today. No CNAME file. No DNS change.
+- Visible URLs stay professional plus simple with clean routes only. No file-name links anywhere in navigation.
+
+## Interlink map
+
+- GameVerse: https://game-verse.live/ — live.
+- UniBuddy: https://unibuddy-bd.vercel.app/ — live preview.
+- Auralyn: named in the footer with site update pending approval. No URL until approval lands.
+- Omor Consortium plus Omor Foundation: planned structure. No URL. Nothing incorporated yet.
+
+## Acceptance gates
+
+- Tests pass in full.
+- Dark plus light module parity holds through token swap only.
+- Contrast stays above WCAG AA 4.5 for every text pairing in both themes.
+- No invented articles, authors, dates, scores, prices or statistics.
+- Comma rule clean across all visible copy.
+- Screenshot pass remains open. No headless browser exists on the build machine, so visual proof at device widths still needs a browser route.

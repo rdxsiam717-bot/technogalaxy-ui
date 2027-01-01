@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""TechnoGalaxy UI v0.2.0 checks. Stdlib only. Run: python3 tests/test_site.py"""
+import json, os, re, shutil, subprocess, sys, tempfile
+from html.parser import HTMLParser
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAGES = {"index.html": "", "news/index.html": "news/",
+         "student-offers/index.html": "student-offers/",
+         "about/index.html": "about/", "contact/index.html": "contact/",
+         "404.html": "404.html"}
+RESULTS = []
+
+def check(name, ok, detail=""):
+    RESULTS.append((name, bool(ok)))
+    print(("PASS " if ok else "FAIL ") + name + ((" :: " + str(detail)) if detail and not ok else ""))
+
+def read(rel, root=ROOT):
+    with open(os.path.join(root, rel), encoding="utf-8") as fh:
+        return fh.read()
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links, self.headings, self.text = [], [], []
+        self.imgs_no_alt, self._skip = 0, 0
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("script", "style"): self._skip += 1
+        if tag == "a" and "href" in a: self.links.append(a["href"])
+        if tag in ("h1", "h2", "h3", "h4"): self.headings.append(int(tag[1]))
+        if tag == "img" and not a.get("alt"): self.imgs_no_alt += 1
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self._skip: self._skip -= 1
+    def handle_data(self, data):
+        if not self._skip and data.strip(): self.text.append(data.strip())
+
+def parse(rel, root=ROOT):
+    p = Page(); p.feed(read(rel, root)); return p
+
+def luminance(h):
+    h = h.lstrip("#")
+    rgb = [int(h[i:i+2], 16) / 255 for i in (0, 2, 4)]
+    rgb = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+
+def contrast(a, b):
+    la, lb = luminance(a), luminance(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+def main():
+    cfg = json.loads(read("site.config.json")); base = cfg["baseUrl"]
+    check("config baseUrl ends with slash", base.endswith("/"))
+    check("config is the Pages base today",
+          base == "https://rdxsiam717-bot.github.io/technogalaxy-ui/")
+    titles, descs = set(), set()
+    for rel, route in PAGES.items():
+        check("route exists " + rel, os.path.exists(os.path.join(ROOT, rel)))
+        html, page = read(rel), parse(rel)
+        title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
+        check("unique title " + rel, title not in titles, title); titles.add(title)
+        check("unique description " + rel, desc not in descs, desc); descs.add(desc)
+        canon = re.search(r'<link rel="canonical" href="([^"]*)"', html).group(1)
+        check("canonical from config " + rel, canon == base + route, canon)
+        og = re.search(r'<meta property="og:url" content="([^"]*)"', html).group(1)
+        check("og:url from config " + rel, og == base + route, og)
+        ogi = re.search(r'<meta property="og:image" content="([^"]*)"', html).group(1)
+        check("og:image from config " + rel, ogi == base + "assets/technogalaxy-logo.svg", ogi)
+        check("no custom-domain canonical " + rel,
+              "technogalaxy.tech" not in canon + og)
+        try:
+            data = json.loads(re.search(
+                r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+            urls = []
+            def collect(v):
+                if isinstance(v, dict):
+                    for k, val in v.items():
+                        if k in ("url", "logo") and isinstance(val, str): urls.append(val)
+                        collect(val)
+                elif isinstance(v, list):
+                    for val in v: collect(val)
+            collect(data)
+            check("JSON-LD parses plus urls from config " + rel,
+                  all(u.startswith(base) for u in urls), urls)
+        except Exception as exc:
+            check("JSON-LD parses " + rel, False, exc)
+        ok = page.headings and page.headings[0] == 1 and page.headings.count(1) == 1
+        for prev, cur in zip(page.headings, page.headings[1:]):
+            if cur > prev + 1: ok = False
+        check("heading order " + rel, ok, page.headings)
+        check("images have alt " + rel, page.imgs_no_alt == 0)
+        page_dir = os.path.dirname(os.path.join(ROOT, rel))
+        for href in page.links:
+            if href.startswith(("http://", "https://", "mailto:", "#")): continue
+            check("relative internal link " + rel + " " + href,
+                  href.startswith(("./", "../")), href)
+            target = href.split("#")[0]
+            resolved = os.path.normpath(os.path.join(
+                page_dir, target, "index.html")) if target.endswith("/") \
+                else os.path.normpath(os.path.join(page_dir, target))
+            check("link resolves " + rel + " " + href, os.path.exists(resolved), resolved)
+            check("no .html visible link " + rel + " " + href, ".html" not in href, href)
+        visible = " ".join(page.text) + " " + desc + " " + title
+        bad = re.findall(r",\s+(?:and|or|but)\b", visible, re.I)
+        check("comma rule " + rel, not bad, bad[:3])
+        check("theme toggle hook " + rel, "data-theme-toggle" in html)
+        check("search hook " + rel, "data-site-search" in html)
+        check("site-config loaded " + rel, "assets/site-config.js" in html)
+        check("no placeholder urls " + rel,
+              not re.search(r"example\.com|lorem|placeholder\.|TODO|FIXME", html, re.I))
+        check("no external css/js " + rel,
+              not re.search(r'(?:src|href)="https?://[^"]+\.(?:css|js)"', html))
+
+    home = read("index.html")
+    order = ['id="hero-h"', 'id="briefing-h"', 'id="latest-h"', 'id="picks-h"',
+             'id="curiosity-h"', 'id="promise-h"', 'id="student-h"', 'id="tools-h"']
+    pos = [home.find(x) for x in order]
+    check("home module order matches concept",
+          all(p > -1 for p in pos) and pos == sorted(pos), pos)
+    for needle in ["A clearer view of", "Subscribe", "Read the story",
+                   "Evidence checked", "Sources linked", "In this story",
+                   "More perspective", "No Card", "Free Tier",
+                   "game-verse.live", "unibuddy-bd.vercel.app",
+                   "site update pending approval", "planned structure",
+                   "Premium Technology Publication"]:
+        check("home contains " + needle, needle.lower() in home.lower())
+    check("three numbered picks",
+          all(x in home for x in ['pick-num">01', 'pick-num">02', 'pick-num">03']))
+    check("six topic tiles", home.count('class="topic-tile"') == 6)
+    check("eight tool cards", home.count('class="tool-card"') == 8)
+    check("filter hooks", home.count("data-filter-group") >= 2)
+    check("listen hooks", home.count("data-listen") >= 4)
+    check("bookmark hooks", home.count("data-bookmark") == 3)
+    check("no invented story counts", not re.search(r"\d+\s+stories", home))
+    check("no invented evidence scores", not re.search(r"Evidence\s*(?:Score\s*)?\d", home))
+
+    offers = read("student-offers/index.html")
+    check("34 offer cards", offers.count('class="card offer-card"') == 34)
+    names = re.findall(r'<p class="offer-rank">Rank \d+ of 34</p><h3>(.*?)</h3>', offers)
+    check("34 offer names parsed", len(names) == 34, len(names))
+    check("offer order first plus last",
+          names and names[0] == "GitHub Student Developer Pack"
+          and names[-1] == "Claude Startups", names[:1] + names[-1:])
+    for needle in ["Card required", "United States", "Closed", "Not stated",
+                   "What our Free badge means"]:
+        check("offers honesty " + needle, needle in offers)
+    check("offers filter hooks", 'data-filter-group="offers"' in offers)
+
+    news = read("news/index.html")
+    for needle in ["Confirmed", "Reported", "Unconfirmed", "Speculation",
+                   'id="ai"', 'id="eee"', 'id="connected-tech"']:
+        check("news contains " + needle, needle in news)
+    about = read("about/index.html")
+    for needle in ["Nothing is incorporated yet", "Editorial standards", "Mizan"]:
+        check("about contains " + needle, needle in about)
+    contact = read("contact/index.html")
+    for needle in ["Not stated", "no newsletter signup", "Corrections policy",
+                   "@thetechnogalaxy"]:
+        check("contact contains " + needle, needle in contact)
+
+    sitemap = read("sitemap.xml")
+    for route in ["", "news/", "student-offers/", "about/", "contact/"]:
+        check("sitemap route " + (route or "home"), (base + route + "<") in sitemap)
+    check("robots points at config sitemap",
+          ("Sitemap: " + base + "sitemap.xml") in read("robots.txt"))
+    check("site-config.js mirrors config", base in read("assets/site-config.js"))
+
+    css = read("assets/site.css")
+    for bp in ["1920px", "1440px", "1024px", "768px", "560px", "430px", "360px"]:
+        check("breakpoint present " + bp, bp in css)
+    check("scroll-margin for sticky header", "scroll-margin-top" in css)
+    check("44px tap targets", "min-height:44px" in css)
+    check("reduced motion respected", "prefers-reduced-motion" in css)
+    check("focus visible styled", ":focus-visible" in css)
+    check("no fixed heights clipping cards",
+          not re.search(r"\.card\{[^}]*height:\d+px", css))
+    check("minmax grids prevent overlap", css.count("minmax(0,") >= 8)
+
+    tok = read("assets/tokens.css")
+    light = dict(re.findall(r"(--[a-z-]+):(#[0-9a-fA-F]{6})",
+                            tok.split('[data-theme="dark"]')[0]))
+    dark = dict(re.findall(r"(--[a-z-]+):(#[0-9a-fA-F]{6})",
+                           tok.split('[data-theme="dark"]')[1]))
+    for label, theme in (("light", light), ("dark", dark)):
+        for fg, bg in (("--text", "--panel"), ("--text", "--surface"),
+                       ("--muted", "--panel"), ("--muted", "--surface"),
+                       ("--accent-strong", "--panel"), ("--on-accent", "--accent"),
+                       ("--warn-text", "--warn-bg")):
+            ratio = contrast(theme[fg], theme[bg])
+            check("contrast %s %s on %s" % (label, fg, bg), ratio > 4.5,
+                  "%.2f" % ratio)
+
+    js = read("assets/site.js")
+    for needle in ["tg-theme", "speechSynthesis", "data-filter",
+                   "data-bookmark", "data-today"]:
+        check("js hook " + needle, needle in js)
+    check("prefers-color-scheme default", "prefers-color-scheme" in home)
+
+    # Domain switch path: change only the config in a temp copy, rebuild,
+    # then every public URL must move together with zero old base left.
+    with tempfile.TemporaryDirectory() as tmp:
+        copy_root = os.path.join(tmp, "site")
+        shutil.copytree(ROOT, copy_root,
+                        ignore=shutil.ignore_patterns("*.zip", "*.pdf", "*.webp"))
+        cfg2 = json.loads(read("site.config.json", copy_root))
+        new_base = "https://www.example-domain.test/"
+        cfg2["baseUrl"] = new_base
+        with open(os.path.join(copy_root, "site.config.json"), "w",
+                  encoding="utf-8") as fh:
+            json.dump(cfg2, fh)
+        proc = subprocess.run([sys.executable,
+                               os.path.join(copy_root, "tools", "build_site.py"),
+                               "--root", copy_root],
+                              capture_output=True, text=True)
+        check("switch build runs", proc.returncode == 0, proc.stderr[:200])
+        leftovers = []
+        for rel, route in PAGES.items():
+            html = read(rel, copy_root)
+            if base in html: leftovers.append(rel)
+            canon = re.search(r'<link rel="canonical" href="([^"]*)"', html).group(1)
+            check("switch canonical " + rel, canon == new_base + route, canon)
+            og = re.search(r'<meta property="og:url" content="([^"]*)"', html).group(1)
+            check("switch og:url " + rel, og == new_base + route, og)
+            blob = json.dumps(json.loads(re.search(
+                r'<script type="application/ld\+json">(.*?)</script>',
+                html, re.S).group(1)))
+            check("switch JSON-LD " + rel, base not in blob and new_base in blob)
+        check("switch leaves zero old base in pages", not leftovers, leftovers)
+        check("switch sitemap moved",
+              new_base + "news/<" in read("sitemap.xml", copy_root)
+              and base not in read("sitemap.xml", copy_root))
+        check("switch robots moved",
+              ("Sitemap: " + new_base + "sitemap.xml") in read("robots.txt", copy_root))
+        check("switch site-config.js moved",
+              new_base in read("assets/site-config.js", copy_root))
+        check("switch keeps relative links",
+              'href="./news/"' in read("index.html", copy_root))
+
+    failed = [n for n, ok in RESULTS if not ok]
+    print("\n%d/%d checks passed" % (len(RESULTS) - len(failed), len(RESULTS)))
+    if failed:
+        print("FAILED:", ", ".join(failed))
+    return 1 if failed else 0
+
+if __name__ == "__main__":
+    sys.exit(main())
