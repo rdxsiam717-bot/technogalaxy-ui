@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TechnoGalaxy UI v0.2.0 checks. Stdlib only. Run: python3 tests/test_site.py"""
+"""TechnoGalaxy UI v0.3.0 checks. Stdlib only. Run: python3 tests/test_site.py"""
 import json, os, re, shutil, subprocess, sys, tempfile
 from html.parser import HTMLParser
 
@@ -129,7 +129,7 @@ def main():
     check("six topic tiles", home.count('class="topic-tile"') == 6)
     check("eight tool cards", home.count('class="tool-card"') == 8)
     check("filter hooks", home.count("data-filter-group") >= 2)
-    check("listen hooks", home.count("data-listen") >= 4)
+    check("listen hooks", home.count("data-listen") == 4)
     check("bookmark hooks", home.count("data-bookmark") == 3)
     check("no invented story counts", not re.search(r"\d+\s+stories", home))
     check("no invented evidence scores", not re.search(r"Evidence\s*(?:Score\s*)?\d", home))
@@ -184,7 +184,7 @@ def main():
     for label, theme in (("light", light), ("dark", dark)):
         for fg, bg in (("--text", "--panel"), ("--text", "--surface"),
                        ("--muted", "--panel"), ("--muted", "--surface"),
-                       ("--accent-strong", "--panel"), ("--on-accent", "--accent"),
+                       ("--accent-strong", "--panel"), ("--btn-text", "--btn-bg"),
                        ("--warn-text", "--warn-bg")):
             ratio = contrast(theme[fg], theme[bg])
             check("contrast %s %s on %s" % (label, fg, bg), ratio > 4.5,
@@ -235,6 +235,68 @@ def main():
               new_base in read("assets/site-config.js", copy_root))
         check("switch keeps relative links",
               'href="./news/"' in read("index.html", copy_root))
+
+
+    # ---- v0.3.0 concept-exact correction checks ----
+    tok_all = read("assets/tokens.css")
+    def token_px(name):
+        m = re.search(re.escape(name) + r":(\d+)px", tok_all)
+        return int(m.group(1)) if m else -1
+    header_total = (token_px("--header-pad") * 2 + token_px("--header-row-h")
+                    + token_px("--subnav-gap") * 2 + token_px("--subnav-h"))
+    check("header total under 110px", 0 < header_total <= 110, header_total)
+    check("search magnifier icon present", home.count('class="search-icon"') == 1)
+    check("theme svg icons present", 'icon-moon' in home and 'icon-sun' in home)
+    check("no emoji bookmark glyph", "&#128278;" not in home)
+    check("emerald bookmark svg", home.count('class="bookmark"') == 3 and "<svg" in home)
+    hero_block = home.split('id="hero-h"')[1].split('id="briefing-h"')[0]
+    check("single hero Listen control", hero_block.count("data-listen") == 1,
+          hero_block.count("data-listen"))
+    check("consistent listen pills", home.count("listen-pill") == 4)
+    check("hero height token range", "min-height:540px" in css and "max-height:580px" in css)
+    check("hero artwork fade mask", ".hero-art::before" in css and "linear-gradient(90deg" in css)
+    check("duo panels natural height", "align-items:start" in css)
+    check("segmented filter distinct", ".segmented" in css and 'chip-row segmented' in home)
+    check("footer network columns", "network-links" in css and 'class="net-name"' in home)
+    check("dark surface separation tokens", "--surface:#0e241a" in tok_all and "--border:#2c5240" in tok_all)
+    check("dark button toned mint", "--btn-bg:#0e7a55" in tok_all)
+    check("placeholder readable rule", "input::placeholder" in css)
+    check("warning border token both themes", tok_all.count("--warn-border") == 2)
+    check("evidence grid four across", 'cards-grid cards-grid-4' in news)
+    contact_html = read("contact/index.html")
+    check("contact grid four across", 'cards-grid cards-grid-4' in contact_html)
+    check("email card has action", "Message the Page instead" in contact_html)
+    for rel in ("news/index.html", "student-offers/index.html",
+                "about/index.html", "contact/index.html"):
+        check("inner hero panel " + rel, 'class="page-hero"' in read(rel)
+              and 'class="hero-panel"' in read(rel))
+    check("offers last card spans row", ".offers-grid .offer-card:last-child" in css)
+    check("offers verified line shortened",
+          offers.count("Checked 21 Dec 2026") == 34
+          and "Verified in ranking notes" not in offers)
+    check("card links bottom aligned", ".card .text-link{margin-top:auto" in css)
+    check("picks artwork 16/9", "aspect-ratio:16/9" in css)
+    # exact concept artwork crops
+    for img in ("hero-chip-circuit.jpg", "pick-chips-circuit.jpg",
+                "pick-security-lock.jpg", "pick-web-laptop.jpg",
+                "less-noise-circuit.jpg"):
+        path = os.path.join(ROOT, "assets", img)
+        check("concept crop exists " + img, os.path.exists(path) and os.path.getsize(path) > 5000)
+        check("concept crop referenced " + img, img in home)
+    check("crop alt text present",
+          'alt="TG-1 AI accelerator chip' in home
+          and 'alt="Glowing padlock' in home
+          and 'alt="Laptop screen' in home)
+    check("crops object-fit cover", "object-fit:cover" in css)
+    check("no emoji heading glyphs", not re.search(r"&#12[0-9]{4};", home))
+    for rel in PAGES:
+        html = read(rel)
+        page_dir = os.path.dirname(os.path.join(ROOT, rel))
+        for src in re.findall(r'<img[^>]+src="([^"]+)"', html):
+            if src.startswith(("http://", "https://")): continue
+            check("img resolves " + rel + " " + src,
+                  os.path.exists(os.path.normpath(os.path.join(page_dir, src))), src)
+    check("no svg hero artwork left", 'class="chip-art"' not in home and 'class="pick-art" viewBox' not in home)
 
     failed = [n for n, ok in RESULTS if not ok]
     print("\n%d/%d checks passed" % (len(RESULTS) - len(failed), len(RESULTS)))

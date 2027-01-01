@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.3.0 — 1 January 2027
+
+Concept-exact correction cycle after live visual inspection at 1920x959. Every listed defect fixed locally. Parent handles push plus live verification. Custom domain skipped with one central baseUrl switch in site.config.json.
+
+- Exact artwork crops extracted with PIL from the approved concept: hero TG-1 chip, three Editor's Picks artworks plus Less noise circuit traces. Saved as descriptive JPGs under assets, verified by eye, zero UI text inside crops, zero living creatures. SVG remains only for icons plus logo mark.
+- Compact 104px header with magnifier search, SVG theme icons plus calmer Subscribe. Uniform subnav chips spread across the row.
+- Hero capped at 540 to 580px with gradient fade mask, balanced headline, one Listen pill, wider 368px rail ending aligned with picks.
+- Picks artwork 16/9 with numeral overlays plus emerald SVG bookmarks. Natural-height panels throughout. Segmented tool filters. Footer network columns with separators.
+- Inner heroes two-column with honest side panels. Evidence plus contact grids four across. Offers final card spans the row. Email card gained a real action.
+- Dark theme surface steps, toned mint buttons, readable warnings plus placeholder.
+- Two full test cycles documented in tests/TEST-REPORT.md. Final result 632/632 checks passed.
+- Binary JPGs list separately in MANIFEST.md for the signed-in GitHub browser upload route after the text push.
+
 ## v0.2.0 — 1 January 2027
 
 Rebuilt from scratch to the exact approved design under Hriduan's order. Push plus GitHub Pages verification authorised for this rebuild. Custom domain connection skipped today with domain-ready architecture in place.

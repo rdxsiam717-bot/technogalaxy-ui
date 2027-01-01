@@ -1,6 +1,6 @@
 # TechnoGalaxy UI (technogalaxy-ui)
 
-Rebuild v0.2.0. Dated 1 January 2027. Built from scratch to the exact approved design: refined merged Editorial Command Centre x Kinetic Magazine. Push plus GitHub Pages verification authorised by Hriduan for this rebuild. Custom domain connection skipped today by his order. The architecture below stays domain-ready.
+Correction cycle v0.3.0. Dated 1 January 2027. Concept-exact correction of the approved refined merged Editorial Command Centre x Kinetic Magazine design after live visual inspection at 1920x959. Exact artwork crops extracted from the approved concept file. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
 
 ## Purpose
 
@@ -27,6 +27,7 @@ Premium technology publication front end for TechnoGalaxy. Evidence-led journali
 - `assets/site.js` — theme toggle, live date, search, filters, bookmarks, Listen.
 - `assets/site-config.js` — runtime mirror of the central configuration. Generated. Never edit by hand.
 - `assets/technogalaxy-logo.svg` — logo artwork.
+- `assets/hero-chip-circuit.jpg` plus `assets/pick-chips-circuit.jpg` plus `assets/pick-security-lock.jpg` plus `assets/pick-web-laptop.jpg` plus `assets/less-noise-circuit.jpg` — exact artwork crops from the approved concept, verified by eye, zero living creatures. Binary files upload through the signed-in GitHub browser route after the text push.
 - `site.config.json` — the single central configuration for every public URL.
 - `tools/build_site.py` — regenerates canonical tags, Open Graph URLs, structured data, sitemap, robots plus `assets/site-config.js` from `site.config.json`.
 - `tests/test_site.py` — full check suite. Stdlib only.
@@ -62,7 +63,7 @@ Covers routes, relative link resolution, canonical plus Open Graph generation fr
 
 ## Deployment boundary
 
-- Push plus GitHub Pages verification authorised for this v0.2.0 rebuild.
+- Parent handles push plus live verification for this v0.3.0 correction cycle. Text files push first. The five JPG crops follow through the signed-in GitHub browser route.
 - Custom domain connection skipped today. No CNAME file. No DNS change.
 - Visible URLs stay professional plus simple with clean routes only. No file-name links anywhere in navigation.
 
@@ -80,4 +81,4 @@ Covers routes, relative link resolution, canonical plus Open Graph generation fr
 - Contrast stays above WCAG AA 4.5 for every text pairing in both themes.
 - No invented articles, authors, dates, scores, prices or statistics.
 - Comma rule clean across all visible copy.
-- Screenshot pass remains open. No headless browser exists on the build machine, so visual proof at device widths still needs a browser route.
+- Visual proof rests on live browser inspection after push. Zero screenshots were faked in this cycle.

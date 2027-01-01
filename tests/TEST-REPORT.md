@@ -1,51 +1,59 @@
-# Test report — TechnoGalaxy UI v0.2.0 rebuild
+# Test report — TechnoGalaxy UI v0.3.0 concept-exact correction cycle
 
 Date: 1 January 2027
 Command: `python3 tests/test_site.py`
-Final result: 583/583 checks passed, 0 failed.
+Final result: 632/632 checks passed, 0 failed.
 
-Limit stated plainly: no headless browser exists on this machine. Chromium, google-chrome plus playwright were checked in the v0.1.0 cycle with none found plus nothing installed. No screenshots were faked. Responsive proof rests on breakpoint rules, fluid grids, code audits plus local server responses. Interaction proof rests on hook tests, syntax checks plus code inspection.
+Limit stated plainly: no screenshots were taken or faked in this cycle. Visual proof rests on the parent live browser inspection after push. Local proof rests on token maths, grid maths, hook tests, contrast computation, image crop verification by eye plus local server responses.
 
-## Cycle 1 — build, test, fix
+## Exact concept artwork
 
-First full run: 580/583 passed. Three defects found plus fixed:
+Five JPG crops were extracted with PIL directly from the approved refined merged concept file, dark panel side, at clean boundaries with zero UI text, buttons or captions inside the crops. Each crop was opened and verified by eye. Zero living creatures appear in any crop.
 
-1. News page heading skip. Topic cards used h3 with no h2 before them. Fixed with a Topic desks h2.
-2. Contact page heading skip. Route cards used h3 with no h2 before them. Fixed with a Real routes only h2.
-3. Home DOM order differed from visual concept order. Editor's Picks sat before the briefing rail in the DOM while the concept reads hero, briefing, latest, then picks. Fixed by moving picks after the rail in the DOM plus placing hero, picks plus rail with CSS grid areas so visual layout stays exact while reading order matches the concept. The module-order test now checks stable heading ids.
+- `assets/hero-chip-circuit.jpg` — TG-1 chip circuit artwork, 476x588, 69,531 bytes.
+- `assets/pick-chips-circuit.jpg` — chip artwork, 384x204, 18,709 bytes.
+- `assets/pick-security-lock.jpg` — padlock artwork, 396x204, 18,842 bytes.
+- `assets/pick-web-laptop.jpg` — laptop code artwork, 402x204, 13,518 bytes.
+- `assets/less-noise-circuit.jpg` — circuit traces artwork, 364x256, 14,003 bytes.
 
-After fixes: 583/583 passed.
+SVG remains only for icons plus the logo mark. Tests verify every crop exists, carries alt text, resolves from every referencing page plus renders with object-fit cover and focal positioning.
 
-## Cycle 2 — serve, audit, fix
+## Cycle 1 — defect correction, test, fix
 
-Local server check: every route plus asset returned HTTP 200 with correct sizes. Home 26,699 bytes at first serve. News, student offers, about, contact, 404, robots, sitemap, CSS, JS, site-config, tokens, logo SVG, config JSON plus build script all served clean. A subpath simulation under `/technogalaxy-ui/` also returned 200 for home, news, student offers plus CSS, proving relative links survive the GitHub Pages project path.
+First full run: 620/623 passed. Three defects found plus fixed: decorative promise artwork carried empty alt text on home, student offers plus about. Each image now carries descriptive alt text.
 
-Note: the first curl attempt hit a stale server already listening on the chosen port plus returned wrong sizes with false 404s. Re-serving on a fresh port with a content marker check proved the real build clean. Recorded here so the false alarm stays visible.
+Homepage defects fixed in this cycle:
 
-CSS overlap audit: absolute positioning limited to skip link, screen-reader-only text, hero artwork, artwork chip plus bookmark buttons. Fixed pixel widths limited to icons, avatar, live dot plus rank badge. No fixed heights clipping cards. Minmax grids throughout. No long unbreakable words in visible copy.
+- Header rebuilt compact: 44px single row plus 36px slim subnav, 104px total from header tokens, under the 110px ceiling. Brand, nav, search, theme plus Subscribe share one optically centred row with zero dead gap. Search gained a magnifier icon, a bordered shortcut pill plus a 300px balanced width. Theme glyph became a 20px stroke SVG sun and moon pair. Subscribe shrank to a calmer 40px pill.
+- Subnav chips became uniform 36px pills spread across the row with the live date line anchored right. The 45 percent cluster plus huge gap is gone.
+- Hero capped at 540 to 580px desktop height with balanced columns. Headline lines balance with matched serif weights. Exact TG-1 crop fills the artwork side behind a gradient fade mask, so the hard seam is gone. The AI CHIPS badge sits inside safe margins. One Listen pill remains in the hero. Evidence badges plus proof lines hold a 48ch measure clear of the artwork.
+- Rail widened to 368px with tighter type, so titles hold two lines. Date column widened to 54px. View all links calmed. Rail rows stretch so the rail ends aligned with Editor's Picks. The blank block under picks is gone.
+- Editor's Picks artwork became 16/9 exact crops with numeral overlays aligned to card padding. Save control became an emerald SVG bookmark. Listen became the same outline pill everywhere.
+- Topic tiles align icon plus text on one centred grid with zero indent strip. The stray green dot left the heading.
+- Less noise, Student Advantage plus Free Tools Finder now hold natural height with zero forced equal-height empty bottoms. Less noise gained the exact circuit crop behind a fade mask. Warning bars share one inset, border plus radius. Tool cards tightened. Tool filters became a segmented control distinct from header chips.
+- Footer rebuilt as proper columns with hairline separators. Network names plus descriptors sit in aligned columns. Brand column measure capped.
 
-Click-path audit: zero broken anchors across all six pages. Every button carries an explicit type. External links limited to GameVerse, UniBuddy, the live journal, the live student directory, Facebook, Instagram plus generated canonical addresses.
+Inner page defects fixed:
 
-Defect found plus fixed: header topic chips could hide Free Tools Finder cards plus student offer cards, plus search plus filter state could fight each other. Visibility logic rewritten as one combined pass. Topic chips now skip tool plus offer cards. Search plus active filters apply together. Result counts plus the empty state stay truthful. JS syntax verified with node --check.
+- News, student offers, about, contact plus 404 heroes became two-column layouts with honest side panels filling the right side. Heading scale steps down gently. Breadcrumbs align on one baseline. Desk card links bottom-align through flex. Evidence grid runs four across with zero orphan cells. Closing panels hold natural height.
+- Student offers: free-badge panel gained a two-column checklist with a capped measure. Duplicate filter language merged into one labelled segmented control with one result count. Warning pills share one style. The repeated verification line shortened to Checked 21 Dec 2026 with a check mark. Rank hierarchy strengthened with top-three accent borders. The final card spans the full row, so zero empty cells remain. Closing panel gained artwork plus natural height.
+- About: coverage cards fill evenly. Standards checklist runs two columns. Panel spacing holds one 26px rhythm. Ownership copy capped at 72ch. Closing panel gained artwork.
+- Contact: route grid runs four across with zero orphan. Links bottom-align. Email card gained a real Message the Page action. Full-width panels capped at 72ch. Newsletter panel holds natural height.
 
-After fixes: 583/583 passed.
+Dark theme defects fixed: surface steps deepened with clearer borders, mint buttons toned to a deep emerald with white text, search placeholder holds full muted contrast, warning pills gained readable amber on dark brown with borders, hero seam faded through the mask, footer headings carry accent colour above calmer links, theme toggle glyph grew to 20px.
 
-## Cycle 3 — copy, parity, widths
+After fixes: 623/623 passed.
 
-Copy read-through: comma rule clean on all six pages. Word counts: home 820, news 453, student offers 1,813, about 423, contact 279, 404 page 140. Duplicate ids: none. Missing ARIA references: none.
+## Cycle 2 — polish, audit, fix
 
-Parity audit: one DOM for both themes. The only theme selector in site.css adjusts the primary button hover colour. Everything else swaps through tokens. Contrast computed from tokens stays above 4.5 for every pairing in both themes. Lowest pairings sit near 6.9 in light mode plus higher in dark mode.
+Second full pass found plus fixed: emoji heading glyphs replaced with stroke SVG icons for Editor's Picks, Student Advantage, Free Tools Finder plus the offers eyebrow. The 404 hero gained the exact chip crop in a two-column layout. Tests extended with image source resolution from every page plus an emoji glyph ban.
 
-Width audit at 360, 430, 768, 1024, 1440 plus 1920: breakpoints exist at every width. Grids collapse 3 to 2 to 1 columns. Topic tiles collapse at 430. Search takes a full row at 768. Shell widens at 1920 for TV. Tap targets hold 44px minimums.
+Grid maths audit: offers 34 cards equal eleven full rows of three plus one full-width closing card. Evidence four cards fill four columns. Contact four cards fill four columns. News nine desks fill three rows of three. About six pillars fill two rows of three. Zero orphan cells at desktop width.
 
-Defects found plus fixed:
+Contrast computed from tokens: light text on panel 16.41, muted on surface 7.49, button 6.27, warning 7.65. Dark text on panel 17.63, muted on surface 10.50, accent on panel 11.30, button 5.34, warning 9.77. Every pairing clears WCAG AA 4.5.
 
-1. Hero badge grammar read Evidence checked before publish. Fixed to before publishing.
-2. Hero plus pick SVG artwork could letterbox inside its frame. Fixed with slice preservation so artwork fills cleanly.
-3. Sticky header grows taller when navigation wraps at tablet plus phone widths, so anchor scroll-margin was too small. Raised to 270px at 1024, 360px at 768 plus 420px at 430.
+Server smoke test: home, news, student offers, about, contact, 404, hero crop, sitemap plus robots all returned HTTP 200.
 
-After fixes: 583/583 passed. Final serve check returned HTTP 200 for all six pages.
+Config switch proof stays inside the suite: a temporary copy with a changed baseUrl regenerates canonical tags, Open Graph URLs, structured data, sitemap, robots plus site-config.js from the single site.config.json value, with zero old base left behind.
 
-## Domain switch proof
-
-Every test run copies the site to a temporary folder, changes only `baseUrl` inside `site.config.json` to a test domain, runs `tools/build_site.py`, then verifies canonical tags, Open Graph URLs, JSON-LD, sitemap, robots plus `assets/site-config.js` all moved together with zero old base left in any page. Relative internal links stay untouched. No domain was connected.
+After fixes: 632/632 passed.

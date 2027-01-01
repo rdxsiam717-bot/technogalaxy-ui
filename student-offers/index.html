@@ -34,182 +34,193 @@
 <nav class="main-nav" aria-label="Primary"><a href="../news/#ai">AI</a><a href="../news/#computing">Computing</a><a href="../news/#security">Security</a><a href="../news/#connected-tech">Connected Tech</a><a href="../news/#web">Web</a><a href="../news/#eee">EEE</a><a href="../student-offers/" aria-current="page">Students</a></nav>
 <form class="search-pill" role="search" data-search-form>
 <label class="sr-only" for="site-search">Search this page</label>
-<input id="site-search" data-site-search type="search" placeholder="Search stories, tools, guides" autocomplete="off">
+<svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="site-search" data-site-search type="search" placeholder="Search stories, tools, guides" autocomplete="off">
 <kbd aria-hidden="true">&#8984;K</kbd>
 </form>
-<button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch colour theme"><span aria-hidden="true">&#9789;</span></button>
-<a class="btn btn-primary" href="../contact/#newsletter">Subscribe</a>
+<button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch colour theme"><svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg><svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button>
+<a class="btn btn-primary btn-subscribe" href="../contact/#newsletter">Subscribe</a>
 </div>
 <div class="subnav">
 <div class="chip-row" role="group" aria-label="Topic filters" data-filter-group="topics"><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button><button class="chip" type="button" data-filter="latest" aria-pressed="false">Latest</button><button class="chip" type="button" data-filter="ai" aria-pressed="false">AI</button><button class="chip" type="button" data-filter="chips" aria-pressed="false">Chips</button><button class="chip" type="button" data-filter="security" aria-pressed="false">Security</button><button class="chip" type="button" data-filter="web" aria-pressed="false">Web</button><button class="chip" type="button" data-filter="eee" aria-pressed="false">EEE</button><button class="chip" type="button" data-filter="reviews" aria-pressed="false">Reviews</button><button class="chip" type="button" data-filter="guides" aria-pressed="false">Guides</button></div>
 <p class="live-line"><span class="live-dot" aria-hidden="true"></span><span data-today>Today</span><span class="live-sep" aria-hidden="true">&middot;</span><span>Evidence led. Sources linked.</span></p>
 </div>
 </header>
-<main id="main" data-search-scope>
+<main id="main" class="page-inner" data-search-scope>
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Student offers</li></ol></nav>
-<p class="eyebrow"><span aria-hidden="true">&#127891;</span> Student Advantage</p>
+<div class="page-hero"><div>
+<p class="eyebrow"><svg class="head-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 4L2.5 9 12 14l9.5-5z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5M21.5 9v5"/></svg> Student Advantage</p>
 <h1 class="page-h">Free tools without<br><em>the trap doors.</em></h1>
 <p class="standfirst narrow">Thirty-four offers ranked for a Bangladesh student. Real benefit first. Bangladesh access second. Card traps, region walls plus closed programmes stay labelled where you can see them.</p>
-<section class="module card-panel" aria-labelledby="free-h">
-<h2 id="free-h">What our Free badge means</h2>
-<p>Free means zero money plus zero card at claim time. Card trials, auto-renewing offers plus temporary discounts never earn the badge. Where terms stay unclear, we write Not stated plus keep digging.</p>
+</div><aside class="hero-panel" aria-label="Ranking at a glance"><h2>The ranking at a glance</h2><ul><li>34 offers checked against official terms.</li><li>Rank one: GitHub Student Developer Pack.</li><li>Card traps plus region walls labelled in plain sight.</li><li>Unknown details read Not stated. Never guessed.</li></ul></aside></div>
+<section class="module card-panel free-panel" aria-labelledby="free-h">
+<div><h2 id="free-h">What our Free badge means</h2>
+<p>Free means zero money plus zero card at claim time. Card trials, auto-renewing offers plus temporary discounts never earn the badge. Where terms stay unclear, we write Not stated plus keep digging.</p></div>
+<ul class="proof-lines">
+<li>Zero money at claim time.</li>
+<li>Zero card details requested.</li>
+<li>Trials plus auto-renewals excluded.</li>
+<li>Terms checked on official pages.</li>
+</ul>
 </section>
-<div class="chip-row filter-bar" role="group" aria-label="Offer filters" data-filter-group="offers">
+<p class="filter-label" id="offer-filter-label">Filter the 34 offers</p>
+<div class="chip-row segmented" role="group" aria-labelledby="offer-filter-label" data-filter-group="offers">
 <button class="chip" type="button" data-filter="all" aria-pressed="true">All 34</button>
 <button class="chip" type="button" data-filter="nocard" aria-pressed="false">No Card</button>
 <button class="chip" type="button" data-filter="students" aria-pressed="false">Students</button>
 <button class="chip" type="button" data-filter="developers" aria-pressed="false">Developers</button>
 <button class="chip" type="button" data-filter="bangladesh" aria-pressed="false">Bangladesh accessible</button>
 </div>
-<p class="result-count" data-result-count aria-live="polite"></p>
 <p class="result-count" data-scope-count="offers" aria-live="polite"></p>
-<div class="cards-grid" data-filter-scope="offers"><article class="card offer-card" data-tags="students developers bangladesh" data-search-item>
+<div class="cards-grid offers-grid" data-filter-scope="offers"><article class="card offer-card" data-tags="students developers bangladesh" data-search-item>
 <p class="offer-rank">Rank 1 of 34</p><h3>GitHub Student Developer Pack</h3><p class="muted">The strongest verified student bundle we know. Pro access sits beside Copilot Student, Azure credit, JetBrains tools, Notion plus dozens of partner offers. Enrolment proof unlocks the pack.</p><p class="badge">No card trap found at last check</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students bangladesh" data-search-item>
 <p class="offer-rank">Rank 2 of 34</p><h3>Google AI Pro/Plus with Gemini</h3><p class="muted">Twelve free months sounded generous because the catch lived in the small print. Bangladesh students could claim AI Plus with a card on file. The stated redeem window ended 31 December 2026 so check current terms before trusting any old link.</p><p class="warn">Card required. Auto-renewal applies. Stated redeem window ended 31 December 2026.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students developers bangladesh" data-search-item>
 <p class="offer-rank">Rank 3 of 34</p><h3>NVIDIA 6G Developer Program</h3><p class="muted">Serious 6G training plus AI Aerial resources for students who want wireless depth. Approval decides entry so treat membership as earned access rather than an instant download.</p><p class="warn">Organisation email plus NVIDIA approval required. Price Not stated.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students developers nocard" data-search-item>
 <p class="offer-rank">Rank 4 of 34</p><h3>Codex $100 credits for university students</h3><p class="muted">Real credit value with no card attached. Geography spoils the story for our readers since eligibility stops at the United States plus Canada.</p><p class="warn">United States plus Canada only. Bangladesh students cannot claim this offer.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students developers nocard" data-search-item>
 <p class="offer-rank">Rank 5 of 34</p><h3>FreeLLMAPI</h3><p class="muted">A free router for your own free API keys. Think traffic control for keys you already hold. It never hands out free Claude tokens despite the tempting name.</p><p class="warn">Bring your own free keys. No free premium tokens are included.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students nocard" data-search-item>
 <p class="offer-rank">Rank 6 of 34</p><h3>Microsoft 365 Education</h3><p class="muted">Word, Excel, PowerPoint, OneNote plus Teams free while enrolment lasts. Few offers touch daily student life this directly.</p><p class="warn">Bangladesh availability was not confirmed in official terms at last check.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students developers nocard bangladesh" data-search-item>
 <p class="offer-rank">Rank 7 of 34</p><h3>freeCodeCamp</h3><p class="muted">Thousands of hours of curriculum beside verified certifications. Anyone in Bangladesh can start today with zero verification theatre.</p><p class="badge">No card trap found at last check</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students nocard" data-search-item>
 <p class="offer-rank">Rank 8 of 34</p><h3>Cisco Networking Academy</h3><p class="muted">Free networking, cybersecurity, Python, data science, IoT plus AI courses with clear career paths. Open enrolment keeps the door wide.</p><p class="badge">No card trap found at last check</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students developers" data-search-item>
 <p class="offer-rank">Rank 9 of 34</p><h3>JetBrains Student Pack</h3><p class="muted">The full All Products Pack free for accredited students. Core tooling for computing students who live inside an IDE.</p><p class="warn">AI credits sit outside the student licence.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students" data-search-item>
 <p class="offer-rank">Rank 10 of 34</p><h3>Autodesk Education Plan</h3><p class="muted">One free year of the full Autodesk portfolio with renewal while eligibility holds. AutoCAD, Fusion, Revit plus Maya carry the same features as paid seats.</p><p class="warn">SheerID verification required.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students nocard" data-search-item>
 <p class="offer-rank">Rank 11 of 34</p><h3>IBM SkillsBuild</h3><p class="muted">Over a thousand free courses across many languages with IBM digital credentials at the end. Open registration keeps friction low.</p><p class="warn">Bangladesh was not named in the sources checked.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students developers nocard" data-search-item>
 <p class="offer-rank">Rank 12 of 34</p><h3>Azure for Students</h3><p class="muted">A $100 credit for twelve months plus free developer tools with no credit card. Cloud offers rarely stay this clean.</p><p class="badge">No card trap found at last check</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students" data-search-item>
 <p class="offer-rank">Rank 13 of 34</p><h3>Figma for Education</h3><p class="muted">The Professional tier free for verified students plus educators. The AI toolkit rides along inside the education plan.</p><p class="warn">Student or educator verification required.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students" data-search-item>
 <p class="offer-rank">Rank 14 of 34</p><h3>Notion Education Plan</h3><p class="muted">A free Education workspace with unlimited uploads plus room for a hundred guests. Yearly re-verification keeps the plan honest.</p><p class="warn">WHED-listed institutions only.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students developers" data-search-item>
 <p class="offer-rank">Rank 15 of 34</p><h3>Unity Student Plan</h3><p class="muted">Unity Pro Editor free without a watermark for enrolled students aged sixteen plus. Assets plus version control complete the kit.</p><p class="warn">Enrolment proof required. Minimum age sixteen.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students" data-search-item>
 <p class="offer-rank">Rank 16 of 34</p><h3>Ansys Student</h3><p class="muted">A free Workbench simulation bundle with real engineering weight. The licence runs to 31 March 2027 at last verification.</p><p class="warn">SheerID plus school email required.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students developers" data-search-item>
 <p class="offer-rank">Rank 17 of 34</p><h3>Altium Designer Student Licence</h3><p class="muted">A free current-version professional PCB design licence with renewal while student status holds. Serious hardware work starts here.</p><p class="warn">Institution email required.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students nocard" data-search-item>
 <p class="offer-rank">Rank 18 of 34</p><h3>Onshape Education Student Plan</h3><p class="muted">Free cloud CAD with unlimited private documents. Any email domain works since the whole studio runs in your browser.</p><p class="badge">No card trap found at last check</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students developers nocard bangladesh" data-search-item>
 <p class="offer-rank">Rank 19 of 34</p><h3>KiCad</h3><p class="muted">A free open-source PCB suite for absolutely anyone. Bangladesh availability is confirmed with zero verification standing in the way.</p><p class="badge">No card trap found at last check</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students developers nocard" data-search-item>
 <p class="offer-rank">Rank 20 of 34</p><h3>LTspice</h3><p class="muted">The industry-standard SPICE simulator free for anyone. Essential kit for every EEE student who touches circuits.</p><p class="badge">No card trap found at last check</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students" data-search-item>
 <p class="offer-rank">Rank 21 of 34</p><h3>Solid Edge Student Edition</h3><p class="muted">Free Siemens CAD for active students. Watermarked drawings plus commercial-file limits keep expectations grounded.</p><p class="warn">Watermarks plus commercial-use limits apply.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="developers nocard" data-search-item>
 <p class="offer-rank">Rank 22 of 34</p><h3>Cloudflare Free Plan</h3><p class="muted">Free CDN, DDoS protection, SSL plus Workers for any site. No card stands between you plus a faster safer page.</p><p class="badge">No card trap found at last check</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="developers nocard bangladesh" data-search-item>
 <p class="offer-rank">Rank 23 of 34</p><h3>GitHub Pages</h3><p class="muted">Free static hosting with custom domain support plus SSL. Bangladesh availability is confirmed with no card required.</p><p class="warn">Limits at last check: 1 GB site size plus 100 GB monthly bandwidth.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="developers nocard" data-search-item>
 <p class="offer-rank">Rank 24 of 34</p><h3>Vercel Hobby Plan</h3><p class="muted">Free hosting for personal projects with generous bandwidth. The plan never auto-bills which keeps surprise charges away.</p><p class="warn">100 GB bandwidth. Commercial use sits outside the Hobby plan.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="developers nocard" data-search-item>
 <p class="offer-rank">Rank 25 of 34</p><h3>Netlify Free Plan</h3><p class="muted">Deploy-from-Git hosting with a hard credit cap. The cap protects your wallet since spending simply stops.</p><p class="warn">300 usage credits monthly at last check.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="developers" data-search-item>
 <p class="offer-rank">Rank 26 of 34</p><h3>Supabase Free Plan</h3><p class="muted">Free Postgres with room for fifty thousand monthly active users across two projects. Idle projects pause after seven days.</p><p class="warn">Projects pause after seven idle days.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="developers nocard" data-search-item>
 <p class="offer-rank">Rank 27 of 34</p><h3>MongoDB Atlas Free Tier (M0)</h3><p class="muted">A free-forever 512 MB cluster with no card required. Idle clusters pause after thirty days so keep a heartbeat ready.</p><p class="warn">512 MB storage. Pauses after thirty idle days.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students nocard" data-search-item>
 <p class="offer-rank">Rank 28 of 34</p><h3>AWS Educate</h3><p class="muted">Free cloud learning paths, labs plus badges from age thirteen. No card required. No cloud credits hide inside either.</p><p class="warn">Learning value only. No cloud credits included.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="developers" data-search-item>
 <p class="offer-rank">Rank 29 of 34</p><h3>Oracle Cloud Always Free</h3><p class="muted">Generous always-free compute plus databases beside a trial credit. The card plus mobile requirement drags a strong offer down our ranking.</p><p class="warn">Credit card plus mobile verification required.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="developers" data-search-item>
 <p class="offer-rank">Rank 30 of 34</p><h3>Google Cloud Free Tier</h3><p class="muted">A $300 credit for ninety days beside always-free allowances. The card requirement plus regional free-VM limits need clear eyes.</p><p class="warn">Card required. Free VM limited to select United States regions.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students developers" data-search-item>
 <p class="offer-rank">Rank 31 of 34</p><h3>DigitalOcean Student Credits</h3><p class="muted">Fifty dollars with a thirty-day window. Short runway plus a valid card requirement make this the weakest cloud credit here.</p><p class="warn">$50 credit. Thirty-day window. Valid credit card required.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="developers" data-search-item>
 <p class="offer-rank">Rank 32 of 34</p><h3>1 billion free Muse tokens</h3><p class="muted">A huge token benefit with a hard geography wall. Eligibility covers the United States plus Canada for new accounts inside forty-eight hours.</p><p class="warn">United States plus Canada only. New accounts within forty-eight hours.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="students" data-search-item>
 <p class="offer-rank">Rank 33 of 34</p><h3>Rosalind Academic Plan</h3><p class="muted">Up to thirty free Business seats for research labs. The application belongs to the principal investigator rather than the student.</p><p class="warn">United States universities only. PI-applied. Bangladesh not eligible.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 <article class="card offer-card" data-tags="developers" data-search-item>
 <p class="offer-rank">Rank 34 of 34</p><h3>Claude Startups</h3><p class="muted">Applications are closed with the cohort full. No next date is stated so nothing here is claimable today.</p><p class="warn">Closed. Cohort full. No next date stated.</p>
-<div class="card-foot"><span class="muted small">Verified in ranking notes dated 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
+<div class="card-foot"><span class="verified-line">Checked 21 Dec 2026</span><a class="btn btn-outline" href="https://technogalaxy.tech/students/">Open live directory</a></div>
 </article>
 </div>
 <p class="empty-note" data-empty-note hidden>No offers match that filter plus search together. Clear the search box to see the full ranked list again.</p>
 <section class="module promise card-panel" aria-labelledby="offers-promise-h">
+<img class="promise-art" src="../assets/less-noise-circuit.jpg" alt="Glowing emerald circuit traces" width="364" height="256" loading="lazy">
+<div class="promise-copy">
 <h2 id="offers-promise-h" class="promise-h">Ranked with<br><em>clear eyes.</em></h2>
 <p>Popularity figures come from providers or reputable surveys with sources in our ranking notes. Missing figures read Not stated. Nothing here was invented to fill a gap.</p>
 <a class="text-link" href="https://technogalaxy.tech/students/">Open the live student directory <span aria-hidden="true">&rarr;</span></a>
+</div>
 </section>
 </main>
 <footer class="site-footer">
 <div class="footer-grid">
-<div>
+<div class="footer-brand">
 <a class="brand" href="../" aria-label="TechnoGalaxy home"><span class="brand-name">Techno<span class="brand-accent">Galaxy</span></span><span class="brand-tag">Premium Technology Publication</span></a>
 <p class="muted">Calm, scannable, evidence-led technology journalism. We show our working so you can judge every claim yourself.</p>
 </div>
@@ -225,12 +236,12 @@
 </nav>
 <nav aria-label="Network">
 <h2 class="footer-h">Network</h2>
-<ul class="footer-links">
-<li><a href="https://game-verse.live/">GameVerse</a> <span class="muted">browser gaming</span></li>
-<li><a href="https://unibuddy-bd.vercel.app/">UniBuddy</a> <span class="muted">university platform preview</span></li>
-<li>Auralyn <span class="muted">site update pending approval</span></li>
-<li>Omor Consortium <span class="muted">planned structure</span></li>
-<li>Omor Foundation <span class="muted">planned charity</span></li>
+<ul class="footer-links network-links">
+<li><a class="net-name" href="https://game-verse.live/">GameVerse</a><span class="muted">Browser gaming</span></li>
+<li><a class="net-name" href="https://unibuddy-bd.vercel.app/">UniBuddy</a><span class="muted">University platform preview</span></li>
+<li><span class="net-name">Auralyn</span><span class="muted">Site update pending approval</span></li>
+<li><span class="net-name">Omor Consortium</span><span class="muted">Planned structure</span></li>
+<li><span class="net-name">Omor Foundation</span><span class="muted">Planned charity</span></li>
 </ul>
 </nav>
 </div>

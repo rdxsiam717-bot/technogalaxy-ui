@@ -7,7 +7,6 @@ function syncToggle(){
   var dark=root.dataset.theme==='dark';
   btn.setAttribute('aria-pressed',dark?'true':'false');
   btn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
-  btn.firstElementChild.innerHTML=dark?'\u2600':'\u263E';
 }
 var toggle=document.querySelector('[data-theme-toggle]');
 if(toggle){
