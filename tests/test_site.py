@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TechnoGalaxy UI v0.5.0 checks. Stdlib only. Run: python3 tests/test_site.py"""
+"""TechnoGalaxy UI v0.5.1 checks. Stdlib only. Run: python3 tests/test_site.py"""
 import json, os, re, shutil, subprocess, sys, tempfile
 from html.parser import HTMLParser
 
@@ -7,7 +7,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = {"index.html": "", "news/index.html": "news/",
          "student-offers/index.html": "student-offers/",
          "about/index.html": "about/", "contact/index.html": "contact/",
-         "404.html": "404.html"}
+         "corrections-policy/index.html": "corrections-policy/",
+         "privacy/index.html": "privacy/", "404.html": "404.html"}
 RESULTS = []
 
 def check(name, ok, detail=""):
@@ -159,7 +160,8 @@ def main():
         check("contact contains " + needle, needle in contact)
 
     sitemap = read("sitemap.xml")
-    for route in ["", "news/", "student-offers/", "about/", "contact/"]:
+    for route in ["", "news/", "student-offers/", "about/", "contact/",
+                  "corrections-policy/", "privacy/"]:
         check("sitemap route " + (route or "home"), (base + route + "<") in sitemap)
     check("robots points at config sitemap",
           ("Sitemap: " + base + "sitemap.xml") in read("robots.txt"))
@@ -454,7 +456,7 @@ def main():
         html = read(rel)
         m = re.search(r'placeholder="([^"]+)"', html)
         check("placeholder short " + rel, m and m.group(1) == "Search stories and tools" and len(m.group(1)) <= 24, m.group(1) if m else None)
-        check("stylesheet stamp v050 " + rel, "?v=050" in html and "?v=042" not in html)
+        check("stylesheet stamp v051 " + rel, "?v=051" in html and "?v=050" not in html and "?v=042" not in html)
     check("rank 34 standard row structure", "offer-final-copy" not in offers and "offer-final-side" not in offers and '<p class="offer-rank">34<span class="of">of 34</span></p><h3>Claude Startups</h3>' in offers)
     check("rank 34 grid areas match offers", '.offer-final{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"rank name" "rank body" "rank note" "rank foot"' in css)
     check("page hero balanced columns", ".page-hero{grid-template-columns:minmax(0,1.2fr) minmax(0,460px);gap:48px}" in css and ".page-hero .standfirst{max-width:64ch}" in css)
@@ -546,6 +548,92 @@ def main():
         check("deep figure lazy " + rel,
               'class="figure-band"' in read(rel)
               and 'loading="lazy"' in read(rel))
+
+    # ---- v0.5.1 non-UI update checks ----
+    corr = read("corrections-policy/index.html")
+    priv = read("privacy/index.html")
+    for needle in ["How to report an error", "What happens after you report",
+                   "Visible correction notes", "Not stated",
+                   "facebook.com/profile.php?id=61595187130938"]:
+        check("corrections page contains " + needle, needle in corr)
+    for needle in ["What this site collects", "Hosting plus external links",
+                   "Advertising plus cookies", "Privacy questions",
+                   "GitHub Pages", "No advertising code runs",
+                   "consent", "Not stated"]:
+        check("privacy page contains " + needle, needle.lower() in priv.lower())
+    for rel in PAGES:
+        html = read(rel)
+        pub = html.split('aria-label="Publication"')[1].split("</nav>")[0]
+        check("footer corrections link " + rel, "corrections-policy/" in pub)
+        check("footer privacy link " + rel, "privacy/" in pub)
+    for rel in ("about/index.html", "contact/index.html"):
+        html = read(rel)
+        check("about contact link corrections " + rel,
+              html.count("corrections-policy/") >= 2)
+        check("about contact link privacy " + rel, html.count("privacy/") >= 2)
+    # no invented advertising artefacts
+    check("no ads.txt invented", not os.path.exists(os.path.join(ROOT, "ads.txt")))
+    for rel in PAGES:
+        html = read(rel)
+        check("no ad loader " + rel, "adsbygoogle" not in html and "ca-pub-" not in html)
+    # expansions present
+    exp_needles = {"index.html": "Reading guide, expanded",
+                   "news/index.html": "Desk glossary",
+                   "student-offers/index.html": "Renewal checklist, expanded",
+                   "about/index.html": "Standards, expanded",
+                   "contact/index.html": "Route guidance, expanded"}
+    for rel, needle in exp_needles.items():
+        check("v051 expansion " + rel, needle in read(rel))
+    # SwiftHaul zero everywhere in site files plus docs
+    for rel in site_files:
+        check("SwiftHaul zero " + rel, "SwiftHaul" not in read(rel)
+              or rel == "tests/test_site.py")
+    check("SwiftHaul zero in every page",
+          all("SwiftHaul" not in read(rel) for rel in PAGES))
+    # Bangladesh map zero: no map image anywhere
+    for rel in PAGES:
+        html = read(rel)
+        imgs = re.findall(r'<img[^>]+src="([^"]+)"', html)
+        check("no map image " + rel,
+              not any("map" in os.path.basename(i).lower() for i in imgs), imgs)
+    check("no map asset file",
+          not any("map" in f.lower() for f in os.listdir(os.path.join(ROOT, "assets"))))
+    # exact measured image dimensions stay locked
+    exact_dims = {"hero-chip-circuit.jpg": (1500, 1788),
+                  "pick-chips-circuit.jpg": (1170, 684),
+                  "pick-security-lock.jpg": (1140, 722),
+                  "pick-web-laptop.jpg": (1178, 722),
+                  "less-noise-circuit.jpg": (1140, 864)}
+    for img, dims in exact_dims.items():
+        check("image exact dimensions " + img,
+              jpeg_size(os.path.join(ROOT, "assets", img)) == dims, dims)
+    # header option completeness, six measured criteria each
+    news_html = read("news/index.html")
+    header_options = [("AI", "ai"), ("Computing", "computing"),
+                      ("Security", "security"), ("Connected Tech", "connected-tech"),
+                      ("Web", "web"), ("EEE", "eee")]
+    for label, anchor in header_options:
+        criteria = [
+            ('href="../news/#%s"' % anchor) in contact_html or ('href="./news/#%s"' % anchor) in home,
+            ('id="%s"' % anchor) in news_html,
+            ("<h3>%s</h3>" % label) in news_html,
+            ('href="#%s"' % anchor) in news_html,
+            'id="evidence-standard"' in news_html,
+            'aria-label="Publication"' in news_html and 'aria-label="Interconnected"' in news_html,
+        ]
+        check("header completeness %s %d/6" % (label, sum(criteria)),
+              all(criteria), criteria)
+    students_criteria = [
+        'href="../student-offers/"' in contact_html,
+        os.path.exists(os.path.join(ROOT, "student-offers/index.html")),
+        "What our Free badge means" in offers,
+        "How the ranking works" in offers,
+        "evidence" in offers.lower(),
+        'aria-label="Publication"' in offers and 'aria-label="Interconnected"' in offers,
+    ]
+    check("header completeness Students %d/6" % sum(students_criteria),
+          all(students_criteria), students_criteria)
+
 
     failed = [n for n, ok in RESULTS if not ok]
     print("\n%d/%d checks passed" % (len(RESULTS) - len(failed), len(RESULTS)))

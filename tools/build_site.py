@@ -22,10 +22,14 @@ PAGES = {
     "student-offers/index.html": "student-offers/",
     "about/index.html": "about/",
     "contact/index.html": "contact/",
+    "corrections-policy/index.html": "corrections-policy/",
+    "privacy/index.html": "privacy/",
     "404.html": "404.html",
 }
-ROUTES = ["", "news/", "student-offers/", "about/", "contact/"]
-SUFFIXES = ["news/", "student-offers/", "about/", "contact/", "404.html",
+ROUTES = ["", "news/", "student-offers/", "about/", "contact/",
+          "corrections-policy/", "privacy/"]
+SUFFIXES = ["news/", "student-offers/", "about/", "contact/",
+            "corrections-policy/", "privacy/", "404.html",
             "assets/technogalaxy-logo.svg"]
 
 

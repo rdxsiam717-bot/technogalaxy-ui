@@ -1,4 +1,25 @@
-# Test report — TechnoGalaxy UI v0.4.0 premium editorial rebuild
+# Test report — TechnoGalaxy UI
+
+## v0.5.1 non-UI update cycle — 2 January 2027
+
+Hriduan order: no UI or design change. tokens.css plus site.css untouched by this cycle. Existing template classes reused exactly for two new pages.
+
+Measured verifications:
+
+- Images exact dimensions: hero-chip-circuit.jpg 1500x1788 at 349139 bytes, pick-chips-circuit.jpg 1170x684 at 110588 bytes, pick-security-lock.jpg 1140x722 at 108161 bytes, pick-web-laptop.jpg 1178x722 at 77966 bytes, less-noise-circuit.jpg 1140x864 at 83247 bytes. Locked in tests.
+- Bangladesh map images: zero. No img source names a map. No map asset file exists.
+- Sister-brand logo mentions: zero on every page. Nothing added.
+- Farzana Foundation named once in about copy. Both former foundation names zero across all site files.
+- Link allowlist green: technogalaxy.tech, game-verse.live, hriduan-workspace.github.io, unibuddy-bd.vercel.app, www.facebook.com plus www.instagram.com only.
+- Visible words before to after: home 1340 to 1492, news 802 to 935, student offers 2332 to 2433, about 838 to 951, contact 633 to 761, 404 216 to 219. New pages: corrections policy 388 words, privacy 426 words.
+- Header completeness, six criteria each: primary nav link present, destination resolves, named destination heading, depth coverage present, evidence reference reachable, footer Publication plus Interconnected present. AI 6/6, Computing 6/6, Security 6/6, Connected Tech 6/6, Web 6/6, EEE 6/6, Students 6/6. Each reads 100 percent.
+- AdSense readiness: corrections policy plus privacy pages live in sitemap with config canonicals. Footer Publication links on all eight pages. About plus contact link both pages. No publisher ID in project files, so ads.txt plus ad loader honestly absent, enforced by tests.
+
+Tests extended for new page content, footer links, about plus contact links, no invented advertising artefacts, expansions, sister-brand zero, map zero, exact image dimensions plus header completeness. One self-counting sister-brand test corrected during the cycle. Final run: 1559/1559 checks passed.
+
+Limit stated plainly: AdSense earning cannot start from this build alone. Publisher ID plus ads.txt authorisation must come from Hriduan AdSense account. Width proof rests on prior CSS audit since design files stayed untouched.
+
+---
 
 Date: 2 January 2027
 Command: `python3 tests/test_site.py`

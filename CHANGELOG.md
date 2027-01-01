@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.5.1 — 2 January 2027
+
+Non-UI updates after Hriduan order on 2 January 2027. Zero design change: tokens.css plus site.css untouched, existing classes reused exactly. Parent pushes after.
+
+- Higher resolution exact images verified measured: hero 1500x1788, pick chips 1170x684, pick security 1140x722, pick web 1178x722, less noise 1140x864. Exact dimensions locked in tests.
+- Bangladesh map check: zero map images anywhere on this site. Bangladesh appears in text only.
+- Honest content expanded on every header page from existing facts only: home reading guide, news desk glossary, offers renewal checklist, about standards expansion, contact route guidance. Visible words: home 1340 to 1492, news 802 to 935, offers 2332 to 2433, about 838 to 951, contact 633 to 761.
+- Interlink rule held: only interconnected websites plus Omor Consortium hub earn outbound links. Allowlist test green.
+- Farzana Foundation name held. Both former foundation names at zero across all site files, enforced by tests.
+- Sister-brand logo check verified at zero mentions on every page. Nothing added.
+- AdSense readiness without UI change: corrections policy page plus privacy page added with honest content, footer Publication links on all eight pages, links from about plus contact, sitemap routes added through the build tool, canonicals from central baseUrl. No publisher ID exists in project files, so no ads.txt plus no ad loader were invented.
+- Header option completeness measured at 6/6 criteria for AI, Computing, Security, Connected Tech, Web, EEE plus Students: primary nav link, destination resolves, named destination heading, depth coverage, evidence reference reachable, footer Publication plus Interconnected present.
+- Stylesheet stamp v=051. Final result 1559/1559 checks passed.
+
 ## v0.5.0 — 2 January 2027
 
 Link discipline plus content deepening after Hriduan order on 2 January 2027. This site now brings readers only to genuinely interconnected websites plus the Omor Consortium hub. Nothing else earns an outbound link. Parent pushes after.

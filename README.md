@@ -1,6 +1,6 @@
 # TechnoGalaxy UI (technogalaxy-ui)
 
-Premium editorial system v0.4.2. Dated 2 January 2027. Live browser verdict on v0.4.0: premium tech publication, white surfaces, slim header, landscape picks, strong dark theme. This checkpoint fixes the remaining defects: active All topic tab padding plus contrast, rank 34 row structure, news plus student offers hero balance, search placeholder fit plus minor polish on evidence pills, free tool cards plus footer planned items. Stylesheet stamp v=042. Parent pushes after this checkpoint. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
+Non-UI update v0.5.1. Dated 2 January 2027. Hriduan order: no UI or design change. tokens.css plus site.css untouched. Honest content expanded on every header page. Corrections policy plus privacy pages added reusing existing template classes exactly for AdSense readiness. No publisher ID exists in project files, so no ads.txt plus no ad loader were invented. Stylesheet stamp v=051. Parent pushes after this checkpoint. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
 
 ## Purpose
 
@@ -23,6 +23,8 @@ Premium technology publication front end for TechnoGalaxy. Evidence-led journali
 - `student-offers/index.html` — all 34 offers in final live order with search plus filters, ranking method table, category counts, eligibility checklist, card trap glossary, renewal notes.
 - `about/index.html` — mission, pillars, editorial standards table, corrections process, interconnected websites, planned structure stated plainly.
 - `contact/index.html` — real routes only, routes compared table, correction checklist, tip guidance. Email Not stated. No fake form.
+- `corrections-policy/index.html` — how to report errors, recheck process plus visible correction notes.
+- `privacy/index.html` — static-site data honesty, hosting logs, external links plus advertising cookie disclosure.
 - `404.html`, `robots.txt`, `sitemap.xml` — generated public-URL files.
 - `assets/tokens.css` — dark plus light design tokens.
 - `assets/site.css` — layout plus responsive rules for 360, 430, 768, 1024, 1440 plus 1920 widths.
@@ -65,7 +67,7 @@ Covers routes, relative link resolution, canonical plus Open Graph generation fr
 
 ## Deployment boundary
 
-- Parent handles push plus live verification for this v0.5.0 link discipline plus content deepening cycle. Live address: https://hriduan-workspace.github.io/technogalaxy-ui/ after push. Text files push first. The five JPG crops follow through the signed-in GitHub browser route.
+- Parent handles push plus live verification for this v0.5.1 non-UI update cycle. Live address: https://hriduan-workspace.github.io/technogalaxy-ui/ after push. Text files push first. The five JPG crops follow through the signed-in GitHub browser route.
 - Custom domain connection skipped today. No CNAME file. No DNS change.
 - Visible URLs stay professional plus simple with clean routes only. No file-name links anywhere in navigation.
 
