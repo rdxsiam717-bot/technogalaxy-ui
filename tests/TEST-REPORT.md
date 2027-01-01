@@ -126,3 +126,14 @@ Tests extended for tag labels with spaces, hero checklist outside any fixed-heig
 Server smoke test: home, news, student offers, about, contact, 404, stylesheet plus hero artwork all returned HTTP 200.
 
 Final run: 670/670 passed.
+
+
+## v0.4.2 defect fix cycle — 2 January 2027
+
+Live browser verdict on v0.4.0 confirmed the premium direction. Five remaining defects fixed: All topic tab clipping plus green on black contrast, rank 34 grid break, news plus student offers hero dead centre, search placeholder truncation, minor polish on evidence pills, free tool cards plus footer planned items.
+
+First run after fixes: 852/854. Two failures from a 340px grid floor in the widened hero panel column. Floor removed to minmax(0,460px) keeping the balance without overflow risk. Rerun: 854/854 checks passed, 0 failed.
+
+Tests extended for All tab left padding rule, active tab transparent background, placeholder text plus length on every page, v=042 stamp, rank 34 standard row structure, hero column balance, search width, evidence badge spacing, tool card borders plus footer planned styling.
+
+Limit stated plainly: width proof rests on CSS audit. Live visual proof rests on parent browser inspection after push.

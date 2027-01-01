@@ -445,6 +445,24 @@ def main():
     check("hero evidence stated once", home.count("Evidence checked before publishing") == 1)
 
 
+
+    # ---- v0.4.2 defect fix checks ----
+    check("all tab left padding rule", ".subnav .chip:first-child{padding-left:14px}" in css)
+    check("subnav chip symmetric padding", ".subnav .chip{padding:4px 14px;margin-right:0}" in css)
+    check("active topic tab transparent bg contrast", '.subnav .chip[aria-pressed="true"]{background:transparent;color:var(--accent-strong)' in css)
+    for rel in PAGES:
+        html = read(rel)
+        m = re.search(r'placeholder="([^"]+)"', html)
+        check("placeholder short " + rel, m and m.group(1) == "Search stories and tools" and len(m.group(1)) <= 24, m.group(1) if m else None)
+        check("stylesheet stamp v042 " + rel, "?v=042" in html and "?v=041" not in html)
+    check("rank 34 standard row structure", "offer-final-copy" not in offers and "offer-final-side" not in offers and '<p class="offer-rank">34<span class="of">of 34</span></p><h3>Claude Startups</h3>' in offers)
+    check("rank 34 grid areas match offers", '.offer-final{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"rank name" "rank body" "rank note" "rank foot"' in css)
+    check("page hero balanced columns", ".page-hero{grid-template-columns:minmax(0,1.2fr) minmax(0,460px);gap:48px}" in css and ".page-hero .standfirst{max-width:64ch}" in css)
+    check("search widened", ".search-pill{flex-basis:300px}" in css)
+    check("evidence badge follows text", "#evidence-standard .card-badge{margin-top:14px}" in css)
+    check("tool cards bordered surface", ".tool-card{background:var(--surface);border:1px solid var(--border)" in css and ".mini-chip{background:var(--surface-2);border:1px solid var(--border);color:var(--text)" in css)
+    check("footer planned items styled", ".network-links .is-planned{color:var(--muted)" in css and home.count("is-planned") == 3)
+
     failed = [n for n, ok in RESULTS if not ok]
     print("\n%d/%d checks passed" % (len(RESULTS) - len(failed), len(RESULTS)))
     if failed:

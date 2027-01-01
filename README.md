@@ -1,6 +1,6 @@
 # TechnoGalaxy UI (technogalaxy-ui)
 
-Premium editorial rebuild v0.4.0. Dated 2 January 2027. Owner verdict on v0.3.4 was blunt: the UI looked ugly. This rebuild replaces the beige nested-box visual layer with a clean editorial publication system while keeping the approved refined merged design identity: mint, emerald plus graphite, serif headline, Live Briefing rail, numbered Editor's Picks, topic index, Student Advantage, Free Tools Finder plus evidence badges. Exact artwork files stay and now display correctly. Parent pushes after this checkpoint. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
+Premium editorial system v0.4.2. Dated 2 January 2027. Live browser verdict on v0.4.0: premium tech publication, white surfaces, slim header, landscape picks, strong dark theme. This checkpoint fixes the remaining defects: active All topic tab padding plus contrast, rank 34 row structure, news plus student offers hero balance, search placeholder fit plus minor polish on evidence pills, free tool cards plus footer planned items. Stylesheet stamp v=042. Parent pushes after this checkpoint. Custom domain connection skipped by Hriduan order. One central baseUrl switch in site.config.json drives every public URL.
 
 ## Purpose
 

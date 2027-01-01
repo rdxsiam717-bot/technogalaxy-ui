@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.4.2 — 2 January 2027
+
+Defect fixes after the live browser verdict on v0.4.0. Premium system kept. Parent pushes after.
+
+- Active All topic tab: symmetric 14px padding with first tab inset from the container edge. Active state now sits on a transparent background with emerald text plus underline, fixing green on black in the light theme with clear contrast in both themes.
+- Rank 34 Claude Startups rebuilt as a standard ranked row matching ranks 1 to 33: number left, title beside it, body plus warning plus footer connected in one column with no void.
+- News plus student offers heroes balanced: wider headline measure without forced line breaks, standfirst to 64ch, checklist panel column widened to 460px, dead centre removed.
+- Header search placeholder shortened to Search stories and tools and the search pill widened to 300px so nothing truncates beside the shortcut hint.
+- Minor polish: evidence badges follow their text, free tool cards gained bordered surfaces with readable bordered tags, footer planned network items styled muted.
+- Stylesheet plus script stamp bumped to v=042 in every HTML file. Tests extended for All tab padding plus placeholder length. Final result 854/854 checks passed.
+
 ## v0.4.0 — 2 January 2027
 
 Premium editorial rebuild after the owner verdict that the UI looked ugly. Approved design identity kept. Exact artwork files kept and displayed correctly. Parent pushes after.
